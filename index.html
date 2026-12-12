@@ -4,6 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="theme-color" content="#0a0f1c"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="롤체 가이드"/>
+<meta name="mobile-web-app-capable" content="yes"/>
 <meta name="description" content="롤토체스 시즌 19 패치 19.1c 올인원 가이드 — 메타 티어표, 아이템 조합 계산기, 모바일 덱 빌더, 레벨업 가이드"/>
 <title>롤토체스 올인원 · 시즌 19 (19.1c)</title>
 <style>
@@ -38,7 +44,7 @@ body.locked{overflow:hidden}
 /* ---------- header ---------- */
 .hdr{
   position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
-  margin:0 -14px; padding:12px 14px 10px;
+  margin:0 -14px; padding:calc(12px + env(safe-area-inset-top)) 14px 10px;
   background:linear-gradient(180deg,rgba(7,11,20,.98) 62%,rgba(7,11,20,.72));
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(200,155,60,.16);
@@ -2229,6 +2235,19 @@ if(savedBoard && savedBoard.length === 28){
   });
 }
 renderBoard();
+})();
+</script>
+<script>
+/* 홈 화면에 추가한 앱(PWA)에서만 서비스 워커를 켠다.
+   GitHub Pages 경로(/tft-guide/)가 아닌 곳에서 열렸을 때는 조용히 건너뛰어
+   콘솔에 404 오류가 남지 않게 한다. */
+(function(){
+  if(!("serviceWorker" in navigator)) return;
+  if(location.protocol !== "https:") return;
+  if(!/\/tft-guide\//.test(location.pathname)) return;
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
 })();
 </script>
 </body>
