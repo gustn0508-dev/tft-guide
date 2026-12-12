@@ -1239,25 +1239,27 @@ function deckText(){
 function copyDeck(){
   var text = deckText();
   if(!text){ toast("보드에 챔피언을 먼저 배치하세요"); return; }
-  var done = function(){ toast("덱 텍스트를 복사했어요"); };
+  var fallback = function(){ openDeckTextSheet(text); };
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+    navigator.clipboard.writeText(text).then(function(){ toast("덱 텍스트를 복사했어요"); }, fallback);
   }else{
-    fallbackCopy(text, done);
+    var ok = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+    if(ok) toast("덱 텍스트를 복사했어요"); else fallback();
   }
 }
-function fallbackCopy(text, done){
-  try{
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
-    done();
-  }catch(e){ openSheet("덱 텍스트", '<p class="note" style="margin-top:0">복사가 막혀 있어요. 아래 텍스트를 길게 눌러 복사하세요.</p><div class="card" style="white-space:pre-wrap;font-size:12.5px">' + esc(text) + "</div>"); }
+function openDeckTextSheet(text){
+  openSheet("덱 텍스트", '<p class="note" style="margin:0 0 10px">이 화면에서는 자동 복사가 막혀 있을 수 있어요. 아래 텍스트를 길게 눌러 복사하세요.</p>' +
+    '<div class="card" style="white-space:pre-wrap;user-select:text;-webkit-user-select:text;font-size:13px;line-height:1.7">' + esc(text) + "</div>");
 }
 
 function resetBoard(){
