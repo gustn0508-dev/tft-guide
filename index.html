@@ -213,7 +213,7 @@ body.locked{overflow:hidden}
 .cell.back{border-color:rgba(56,189,248,.16);background:rgba(56,189,248,.045)}
 .cell .plus{font-size:15px;opacity:.5}
 .cell.filled{border-style:solid;padding:0;background:#0d1524}
-.cell .ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell .ci{position:absolute;top:0;left:0;max-width:none;height:auto}
 .cell .ci-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:900;color:#55658a}
 .cell.filled .cn{
   position:absolute;left:0;right:0;bottom:0;padding:8px 1px 2px;text-align:center;
@@ -275,7 +275,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
   border-radius:7px;background:#101a2c;border:1.5px solid var(--ring,#4a5876);
   box-shadow:0 1px 3px rgba(0,0,0,.45);line-height:1;
 }
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic img{position:absolute;top:0;left:0;display:block;max-width:none;height:auto}
 .pic .ph{font-size:9px;font-weight:900;color:#8fa0c0;letter-spacing:-.03em}
 .pic.c1{--ring:#8b96a8}.pic.c2{--ring:#4ade80}.pic.c3{--ring:#38bdf8}
 .pic.c4{--ring:#c084fc}.pic.c5{--ring:#fbbf24}
@@ -677,21 +677,25 @@ var CHAMPS = [
 var CH_BY_NAME = {};
 CHAMPS.forEach(function(c){ CH_BY_NAME[c.n] = c; });
 
-/* ---------- portraits / icons (Data Dragon 16.24.1, set 19) ---------- */
-var CH_IMG = {"올라프": "champ/da_olaf19.webp","잭스": "champ/da_jax19.webp","브라이어": "champ/da_briar19.webp","애니": "champ/da_annie19.webp","케넨": "champ/da_kennen19.webp","말자하": "champ/da_malzahar19.webp","티모": "champ/da_teemo19.webp","릴리아": "champ/da_lillia19.webp","야스오": "champ/da_yasuo19.webp","드레이븐": "champ/da_draven19.webp","루시안": "champ/da_lucian19.webp","나르": "champ/da_gnar19.webp","세라핀": "champ/da_seraphine19_indie.webp","아무무": "champ/da_amumu19.webp","코부코": "champ/da_kobuko19.webp","카밀": "champ/da_camille19.webp","룰루": "champ/da_lulu19.webp","쓰레쉬": "champ/da_thresh19.webp","유미": "champ/da_yuumi19.webp","일라오이": "champ/da_illaoi19.webp","스웨인": "champ/da_swain19.webp","트위스티드 페이트": "champ/da_twistedfate19.webp","스미치": "champ/da_smeech19.webp","레오나": "champ/da_leona19.webp","바이": "champ/da_vi19.webp","카서스": "champ/da_karthus19.webp","요릭": "champ/da_yorick19.webp","신드라": "champ/da_syndra19.webp","렐": "champ/da_rell19.webp","자크": "champ/da_zac19.webp","나서스": "champ/da_nasus19.webp","카이사": "champ/da_kaisa19.webp","브라움": "champ/da_braum19.webp","진": "champ/da_jhin19.webp","블라디미르": "champ/da_vladimir19.webp","아리": "champ/da_19_ahri.webp","라칸": "champ/da_rakan19.webp","요네": "champ/da_yone19.webp","비에고": "champ/da_viego19.webp","애쉬": "champ/da_ashe19.webp","징크스": "champ/da_jinx19.webp","케인": "champ/da_kayn19.webp","가렌": "champ/da_garen19.webp","크산테": "champ/da_ksante19.webp","알룬": "champ/da_alune19.webp","케일": "champ/da_kayle19.webp","미스 포츈": "champ/da_missfortune19.webp","에코": "champ/da_ekko19.webp","럭스": "champ/da_lux19.webp","내셔 남작": "champ/da_baronnashor19.webp","갈리오": "champ/da_galio19.webp","직스": "champ/da_ziggs19.webp","멜": "champ/da_mel19.webp","타릭": "champ/da_taric19.webp"};
-var IT_IMG = {"죽음의 검": "item/da_deathblade.webp","거인 학살자": "item/da_giantslayer.webp","마법공학 총검": "item/da_hextechgunblade.webp","쇼진의 창": "item/da_spearofshojin.webp","밤의 끝자락": "item/da_edgeofnight.webp","피바라기": "item/da_bloodthirster.webp","스테락의 도전": "item/da_steraksgage.webp","무한의 대검": "item/da_infinityedge.webp","붉은 덩굴정령": "item/da_redbuff.webp","구인수의 격노검": "item/da_guinsoosrageblade.webp","공허의 지팡이": "item/da_voidstaff.webp","거인의 결의": "item/da_titansresolve.webp","크라켄의 분노": "item/da_krakensfury.webp","내셔의 이빨": "item/da_nashorstooth.webp","최후의 속삭임": "item/da_lastwhisper.webp","라바돈의 죽음모자": "item/da_rabadonsdeathcap.webp","대천사의 지팡이": "item/da_archangelsstaff.webp","크라운가드": "item/da_crownguard.webp","이온 충격기": "item/da_ionicspark.webp","모렐로노미콘": "item/da_morellonomicon.webp","보석 건틀릿": "item/da_jeweledgauntlet.webp","푸른 파수꾼": "item/da_bluebuff.webp","수호자의 맹세": "item/da_protectorsvow.webp","적응형 투구": "item/da_adaptivehelm.webp","정령의 형상": "item/da_spiritvisage.webp","정의의 손길": "item/da_handofjustice.webp","덤불 조끼": "item/da_bramblevest.webp","가고일 돌갑옷": "item/da_gargoylestoneplate.webp","태양불꽃 망토": "item/da_sunfirecape.webp","굳건한 심장": "item/da_steadfastheart.webp","용의 발톱": "item/da_dragonsclaw.webp","저녁갑주": "item/da_evenshroud.webp","수은": "item/da_quicksilver.webp","워모그의 갑옷": "item/da_warmogsarmor.webp","타격대의 철퇴": "item/da_strikersflail.webp","도적의 장갑": "item/da_thiefsgloves.webp","B.F. 대검": "item/da_component_bfsword.webp","곡궁": "item/da_component_recurvebow.webp","쓸데없이 큰 지팡이": "item/da_component_needlesslylargerod.webp","여신의 눈물": "item/da_component_tearofthegoddess.webp","쇠사슬 조끼": "item/da_component_chainvest.webp","음전자 망토": "item/da_component_negatroncloak.webp","거인의 허리띠": "item/da_component_giantsbelt.webp","연습용 장갑": "item/da_component_sparringgloves.webp"};
+/* ---------- portraits / icons: sprite sheets (Data Dragon 16.24.1, TFT set 19) ---------- */
+var SPRITE = {champ:{f:"assets/champ.webp",c:8,r:7}, item:{f:"assets/item.webp",c:8,r:6}};
+var CH_IMG = {"아리":[0,0],"알룬":[1,0],"아무무":[2,0],"애니":[3,0],"애쉬":[4,0],"내셔 남작":[5,0],"브라움":[6,0],"브라이어":[7,0],"카밀":[0,1],"드레이븐":[1,1],"에코":[2,1],"갈리오":[3,1],"가렌":[4,1],"나르":[5,1],"일라오이":[6,1],"잭스":[7,1],"진":[0,2],"징크스":[1,2],"크산테":[2,2],"카이사":[3,2],"카서스":[4,2],"케일":[5,2],"케인":[6,2],"케넨":[7,2],"코부코":[0,3],"레오나":[1,3],"릴리아":[2,3],"루시안":[3,3],"룰루":[4,3],"럭스":[5,3],"말자하":[6,3],"멜":[7,3],"미스 포츈":[0,4],"나서스":[1,4],"올라프":[2,4],"라칸":[3,4],"렐":[4,4],"세라핀":[5,4],"스미치":[6,4],"스웨인":[7,4],"신드라":[0,5],"타릭":[1,5],"티모":[2,5],"쓰레쉬":[3,5],"트위스티드 페이트":[4,5],"바이":[5,5],"비에고":[6,5],"블라디미르":[7,5],"야스오":[0,6],"요네":[1,6],"요릭":[2,6],"유미":[3,6],"자크":[4,6],"직스":[5,6]};
+var IT_IMG = {"적응형 투구":[0,0],"대천사의 지팡이":[1,0],"피바라기":[2,0],"푸른 파수꾼":[3,0],"덤불 조끼":[4,0],"B.F. 대검":[5,0],"쇠사슬 조끼":[6,0],"거인의 허리띠":[7,0],"쓸데없이 큰 지팡이":[0,1],"음전자 망토":[1,1],"곡궁":[2,1],"연습용 장갑":[3,1],"여신의 눈물":[4,1],"크라운가드":[5,1],"죽음의 검":[6,1],"용의 발톱":[7,1],"밤의 끝자락":[0,2],"저녁갑주":[1,2],"가고일 돌갑옷":[2,2],"거인 학살자":[3,2],"구인수의 격노검":[4,2],"정의의 손길":[5,2],"마법공학 총검":[6,2],"무한의 대검":[7,2],"이온 충격기":[0,3],"보석 건틀릿":[1,3],"크라켄의 분노":[2,3],"최후의 속삭임":[3,3],"모렐로노미콘":[4,3],"내셔의 이빨":[5,3],"수호자의 맹세":[6,3],"수은":[7,3],"라바돈의 죽음모자":[0,4],"붉은 덩굴정령":[1,4],"쇼진의 창":[2,4],"정령의 형상":[3,4],"굳건한 심장":[4,4],"스테락의 도전":[5,4],"타격대의 철퇴":[6,4],"태양불꽃 망토":[7,4],"도적의 장갑":[0,5],"거인의 결의":[1,5],"공허의 지팡이":[2,5],"워모그의 갑옷":[3,5]};
 
-var ASSET_BASE = "assets/";
-function picSrc(kind, name){
-  var m = kind === "champ" ? CH_IMG : IT_IMG;
-  return m[name] ? ASSET_BASE + m[name] : "";
+function spriteTag(kind, name, cls){
+  var s = SPRITE[kind], pos = (kind === "champ" ? CH_IMG : IT_IMG)[name];
+  if(!pos || !s) return "";
+  // percentage margins resolve against the container WIDTH, so this crop stays square
+  // inside any box (square chips and the slightly taller board cells alike)
+  return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + s.f + '" alt="' + esc(name) + '" decoding="async"' +
+    ' style="width:' + (s.c * 100) + '%;height:auto;left:0;top:0;margin-left:-' + (pos[0] * 100) + '%;margin-top:-' + (pos[1] * 100) + '%"' +
+    ' onerror="this.remove()"/>';
 }
 function picHTML(kind, name, cost, cls, style){
-  var src = picSrc(kind, name);
   var ring = kind === "champ" ? " c" + (cost || 1) : " i";
   return '<span class="pic' + ring + (cls ? " " + cls : "") + '"' + (style ? ' style="' + style + '"' : "") + '>' +
     '<span class="ph">' + esc(String(name).charAt(0)) + "</span>" +
-    (src ? '<img src="' + src + '" alt="' + esc(name) + '" loading="lazy" decoding="async" onerror="this.remove()"/>' : "") +
+    spriteTag(kind, name) +
   "</span>";
 }
 function chPic(name, cls){
@@ -1132,10 +1136,9 @@ function renderBoard(){
     if(cell){
       var ch = CH_BY_NAME[cell.n];
       var short = ch && ch.s ? ch.s : cell.n;
-      var src = picSrc("champ", cell.n);
       html += '<button class="' + base + ' filled c' + (ch ? ch.c : 1) + '" data-act="cell" data-v="' + i + '" aria-label="' + esc(cell.n) + '">' +
         '<span class="ci-ph">' + esc(short.charAt(0)) + "</span>" +
-        (src ? '<img class="ci" src="' + src + '" alt="' + esc(cell.n) + '" loading="lazy" decoding="async" onerror="this.remove()"/>' : "") +
+        spriteTag("champ", cell.n, "ci") +
         '<span class="cn">' + esc(short) + "</span>" +
         '<span class="st">' + new Array(cell.s + 1).join("★") + "</span>" +
       "</button>";
