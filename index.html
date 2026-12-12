@@ -310,22 +310,72 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
 .pic img{position:absolute;top:0;left:0;display:block;max-width:none;height:auto}
 .pic .ph{font-size:9px;font-weight:900;color:#8fa0c0;letter-spacing:-.03em}
 .pic.c1{--ring:#8b96a8}.pic.c2{--ring:#4ade80}.pic.c3{--ring:#38bdf8}
-.pic.c4{--ring:#c084fc}.pic.c5{--ring:#fbbf24}
+.pic.c4{--ring:#c084fc}.pic.c5{--ring:#fbbf24}.pic.c7{--ring:#f2cf7d}
 .pic.i{--ring:rgba(10,200,185,.42)}
+
+/* ---------- double up ---------- */
+.dhero{
+  border-radius:var(--r);padding:12px 14px;margin-bottom:12px;
+  background:linear-gradient(120deg,rgba(167,139,250,.20),rgba(10,200,185,.10) 62%,rgba(200,155,60,.14));
+  border:1px solid rgba(167,139,250,.32);
+}
+.dhero-h{font-size:13px;font-weight:850;color:#ded4ff;letter-spacing:-.02em}
+.dhero-s{font-size:11px;color:#a2afcc;margin-top:3px;line-height:1.55}
+.dcard{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;
+}
+.dcard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(160px 80px at 100% 0%,rgba(167,139,250,.14),transparent 70%);
+}
+.dcard.best{border-color:rgba(167,139,250,.5);box-shadow:0 10px 30px -20px rgba(167,139,250,.65)}
+.dcard .comp-top,.dcard .stats,.dcard .comp-detail{position:relative;z-index:1}
+.dstats{display:flex;align-items:center;gap:9px;margin:7px 0 9px;font-size:11.5px;color:var(--muted);flex-wrap:wrap;position:relative;z-index:1}
+.dstats b{color:#e4ecff;font-weight:750}
+.dsrc{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.06);color:#93a2c2;border:1px solid var(--line)}
+.dlock{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:rgba(167,139,250,.16);color:#d6c7ff;border:1px solid rgba(167,139,250,.34)}
+.dtips{margin:0;padding:0;list-style:none}
+.dtips li{position:relative;padding-left:13px;font-size:12px;color:#c3cfe8;line-height:1.55;margin-bottom:5px}
+.dtips li::before{content:"›";position:absolute;left:2px;top:-1px;color:#a78bfa;font-weight:900}
+.pair{
+  background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:var(--r);padding:12px;margin-bottom:10px;
+}
+.pair-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pair-h{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#e7ecfb}
+.pair-grid{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;gap:6px}
+.pair-side{min-width:0}
+.pair-side .ps-t{font-size:9.5px;font-weight:850;letter-spacing:.05em;color:#8b9bbb}
+.pair-side .ps-n{font-size:12px;font-weight:800;line-height:1.3;margin-top:2px;color:#eef2fc}
+.pair-side .ps-m{font-size:10.5px;color:#8494b4;margin-top:2px}
+.pair-mid{text-align:center;font-size:15px;color:#a78bfa}
+.pair-foot{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.10);font-size:11.5px;color:#c0cce6;line-height:1.6}
+.pair-foot b{color:#d9c9ff;font-weight:850}
+.ov{display:inline-block;font-size:9.5px;font-weight:850;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.ov.ok{background:rgba(74,222,128,.14);color:#9ff0b8;border:1px solid rgba(74,222,128,.3)}
+.ov.warn{background:rgba(251,191,36,.14);color:#ffe1a3;border:1px solid rgba(251,191,36,.32)}
+.rule{display:flex;gap:9px;margin-bottom:11px}
+.rule:last-child{margin-bottom:0}
+.rule .ri{flex:0 0 25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(167,139,250,.16);border:1px solid rgba(167,139,250,.3)}
+.rule .rb b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:1px;color:#eef2fc}
+.rule .rb span{font-size:11.5px;color:#a8b5d0;line-height:1.55}
 
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:520px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   background:rgba(7,11,20,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1px solid rgba(200,155,60,.22);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
 }
 .tabbar button{
-  background:none;border:0;font:inherit;color:#7f8db0;font-size:10.5px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer;
+  background:none;border:0;font:inherit;color:#7f8db0;font-size:9.5px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:12px;cursor:pointer;
+  letter-spacing:-.03em;white-space:nowrap;min-width:0;
 }
-.tabbar button .ico{font-size:19px;line-height:1}
+.tabbar button .ico{font-size:17px;line-height:1.1}
 .tabbar button.on{color:#f2cf7d}
 .tabbar button.on .ico{filter:drop-shadow(0 0 7px rgba(240,201,106,.55))}
 
@@ -356,7 +406,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
 .pick .pick-t{font-size:9.5px;color:#7f8dab;display:block;font-weight:600;margin-top:1px}
 .pick .pick-c{font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:#a9b6d4}
 .pick.c1 .pick-c{color:#c6cedb}.pick.c2 .pick-c{color:#b9f3cd}.pick.c3 .pick-c{color:#b6e6ff}
-.pick.c4 .pick-c{color:#ddc4ff}.pick.c5 .pick-c{color:#ffe6a8}
+.pick.c4 .pick-c{color:#ddc4ff}.pick.c5 .pick-c{color:#ffe6a8}.pick.c7 .pick-c{color:#f9e7b4}
 .starrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
 .starrow button{
   font:inherit;font-size:15px;font-weight:850;padding:12px 0;border-radius:12px;cursor:pointer;
@@ -474,6 +524,36 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
 
       <p class="note">이 앱은 라이엇 게임즈의 공식 서비스가 아닌 개인용 요약 도구입니다. 패치가 바뀌면 수치가 달라질 수 있습니다.<br/>챔피언 초상화·아이템 아이콘: Riot Games Data Dragon (TFT 세트 19 · 16.24.1).</p>
     </section>
+    <!-- ===== 더블업 ===== -->
+    <section id="view-duo" class="view">
+      <div class="sec-h"><h2>🤝 더블업 메타</h2><span id="duoSum"></span></div>
+      <div class="dhero">
+        <div class="dhero-h">2인 1조 · 체력을 공유하는 모드</div>
+        <div class="dhero-s">19.1c 더블업 전용 집계 — TopMETA(최근 24시간) · MetaTFT(117만 판 분석). 카드를 탭하면 코어·대체 아이템과 듀오 운영 팁이 열립니다.</div>
+      </div>
+      <input id="duoQ" class="inp" placeholder="더블업 덱 · 챔피언 검색 (예: 비에고, 소나)" autocomplete="off" autocapitalize="off"/>
+      <div class="flabel">티어</div>
+      <div class="chips" id="duoTierChips"></div>
+      <div class="flabel">운영 방식</div>
+      <div class="chips cy" id="duoStyleChips"></div>
+      <div id="duoList" style="margin-top:12px"></div>
+      <p class="note">더블업 통계도 일반 8인 기준 평균 등수·Top4입니다. TopMETA와 MetaTFT는 집계 방식이 달라 평균 등수가 ±0.3 정도 다를 수 있으니 카드의 출처 표시를 확인하세요. 픽률은 높을수록 상점 경쟁이 심합니다.</p>
+
+      <div class="sec-h"><h2>👥 추천 듀오 짝꿍</h2><span>기물·아이템 안 겹치게</span></div>
+      <div id="duoPairs"></div>
+      <p class="note">겹치는 기물 수는 두 덱의 기물 목록을 그대로 대조해 계산합니다(0이면 상점 경쟁이 없다는 뜻).</p>
+
+      <div class="sec-h"><h2>🎯 더블업 운영 규칙</h2><span>충성의 룬 · 체력 1</span></div>
+      <div class="card">
+        <div class="rule"><div class="ri">❤️</div><div class="rb"><b>체력은 하나, 유예는 한 번</b><span>두 사람 체력이 합쳐져 있습니다. 한 명이 맞으면 둘 다 깎이고, 0이 되면 한 번은 체력 1로 살아나 계속합니다. 그 뒤로는 한 명이라도 지면 둘 다 탈락입니다.</span></div></div>
+        <div class="rule"><div class="ri">🔫</div><div class="rb"><b>팀워크 대포 (옛 충성의 룬)</b><span>대기석 9번 칸입니다. 챔피언은 비용·별과 상관없이 보낼 수 있고(충전 대기 있음), 조합·완성 아이템은 1:1로 맞바꿉니다. 2025년 업데이트로 충성의 룬(연대의 룬)이 이 대포로 바뀌었습니다.</span></div></div>
+        <div class="rule"><div class="ri">⭐</div><div class="rb"><b>3성 지원</b><span>파트너가 3성을 노리는 기물 사본이 내 상점에 뜨면 바로 대포로 보내세요. 반대로 내 캐리 사본이 파트너에게 있으면 받아 3성 타이밍을 앞당깁니다.</span></div></div>
+        <div class="rule"><div class="ri">🪖</div><div class="rb"><b>병력 지원</b><span>내가 3초 이상 먼저 이기면 생존 기물이 파트너 보드로 합류합니다. 아이템·중첩은 유지되지만 파트너 보드의 특성 강화는 받지 못합니다.</span></div></div>
+        <div class="rule"><div class="ri">🎁</div><div class="rb"><b>보조 무기고</b><span>3-7 라운드에 조합 아이템·골드·완성 아이템·특성 상징을 파트너에게 보냅니다. 9레벨 덱의 마지막 코어가 여기서 나옵니다.</span></div></div>
+        <div class="rule"><div class="ri">🧪</div><div class="rb"><b>재료 분업</b><span>같은 재료를 먹는 덱끼리 짝을 지으면 둘 다 반쪽이 됩니다. AD 덱 ↔ AP 덱, 리롤 ↔ 패스트9로 나누면 재료와 골드를 서로 견제 없이 씁니다.</span></div></div>
+      </div>
+      <p class="note">규칙 출처: Riot Games 더블 업 지원 문서 · 더블 업 업그레이드 공지(2025). 챔피언·아이템 아이콘: Riot Games Data Dragon (TFT 세트 19 · 16.24.1). 추가한 기물(소나·탈리야·베인 등 12종)의 코스트·특성은 TopMETA 19.1c 기준입니다.</p>
+    </section>
   </main>
 </div>
 
@@ -481,6 +561,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
   <button data-act="tab" data-v="tier" class="on"><span class="ico">🏆</span>티어표</button>
   <button data-act="tab" data-v="item"><span class="ico">⚔️</span>아이템</button>
   <button data-act="tab" data-v="deck"><span class="ico">🧩</span>덱 빌더</button>
+  <button data-act="tab" data-v="duo"><span class="ico">🤝</span>더블업</button>
   <button data-act="tab" data-v="guide"><span class="ico">📘</span>가이드</button>
 </nav>
 
@@ -647,7 +728,22 @@ var TRAITS = {
   "전사":     {tiers:[2,4,6], color:"#fb923c"},
   "수호자":   {tiers:[2,4,6], color:"#60a5fa"},
   "저격수":   {tiers:[2,4,6], color:"#facc15"},
-  "주문술사": {tiers:[2,4,6], color:"#818cf8"}
+  "주문술사": {tiers:[2,4,6], color:"#818cf8"},
+  /* 더블업 기물용 특성 (TopMETA 19.1c 발동 단계) */
+  "비전 마법사": {tiers:[2,4,6], color:"#a78bfa"},
+  "비치 팝": {tiers:[3,5,7], color:"#22d3ee"},
+  "무법자": {tiers:[2,3,4,5], color:"#f97316"},
+  "락": {tiers:[3,4,5,7], color:"#ef4444"},
+  "프론트맨": {tiers:[2,4,6], color:"#facc15"},
+  "앙코르": {tiers:[2,4], color:"#f472b6"},
+  "콜라보": {tiers:[3,5], color:"#38bdf8"},
+  "프로듀서": {tiers:[1], color:"#f2cf7d"},
+  "매니저": {tiers:[2,3,4], color:"#94a3b8"},
+  "음반계 거물": {tiers:[1], color:"#c084fc"},
+  "마리아치": {tiers:[1], color:"#fbbf24"},
+  "K/DA": {tiers:[3,5,7], color:"#f9a8d4"},
+  "True Damage": {tiers:[3,5], color:"#a3e635"},
+  "Ionic Spark": {tiers:[3,5,7,10], color:"#67e8f9"}
 };
 
 /* ---------- champion roster (Set 19 주요 챔피언 54) ---------- */
@@ -705,14 +801,28 @@ var CHAMPS = [
   {n:"갈리오", c:5, t:["재즈","수호자"], r:"front"},
   {n:"직스", c:5, t:["하이퍼팝","주문술사"], r:"back"},
   {n:"멜", c:5, t:["하이퍼팝","재주꾼"], r:"back"},
-  {n:"타릭", c:5, t:["전쟁기계","수호자"], r:"front"}
+  {n:"타릭", c:5, t:["전쟁기계","수호자"], r:"front"},
+
+  /* --- 더블업 핵심 기물 12종 추가 (TopMETA 19.1c · 코스트는 Data Dragon 16.24.1) --- */
+  {n:"소나", c:7, t:["콜라보","프로듀서"], r:"back"},
+  {n:"탈리야", c:5, t:["비치 팝","앙코르"], r:"back"},
+  {n:"니달리", c:5, t:["마리아치","안무가"], r:"back"},
+  {n:"문도 박사", c:5, t:["매니저","음반계 거물"], r:"front", s:"문도"},
+  {n:"파이크", c:5, t:["락","무법자"], r:"front"},
+  {n:"그레이브즈", c:4, t:["비치 팝","무법자"], r:"back"},
+  {n:"베인", c:4, t:["락","재주꾼"], r:"back"},
+  {n:"오로라", c:4, t:["Ionic Spark","무법자"], r:"back"},
+  {n:"이블린", c:3, t:["K/DA","무법자"], r:"front"},
+  {n:"레넥톤", c:2, t:["비치 팝","프론트맨"], r:"front"},
+  {n:"키아나", c:2, t:["True Damage","무법자"], r:"front"},
+  {n:"그라가스", c:2, t:["콜라보","전쟁기계"], r:"front"}
 ];
 var CH_BY_NAME = {};
 CHAMPS.forEach(function(c){ CH_BY_NAME[c.n] = c; });
 
 /* ---------- portraits / icons: sprite sheets (Data Dragon 16.24.1, TFT set 19) ---------- */
-var SPRITE = {champ:{f:"assets/champ.webp",c:8,r:7}, item:{f:"assets/item.webp",c:8,r:6}};
-var CH_IMG = {"아리":[0,0],"알룬":[1,0],"아무무":[2,0],"애니":[3,0],"애쉬":[4,0],"내셔 남작":[5,0],"브라움":[6,0],"브라이어":[7,0],"카밀":[0,1],"드레이븐":[1,1],"에코":[2,1],"갈리오":[3,1],"가렌":[4,1],"나르":[5,1],"일라오이":[6,1],"잭스":[7,1],"진":[0,2],"징크스":[1,2],"크산테":[2,2],"카이사":[3,2],"카서스":[4,2],"케일":[5,2],"케인":[6,2],"케넨":[7,2],"코부코":[0,3],"레오나":[1,3],"릴리아":[2,3],"루시안":[3,3],"룰루":[4,3],"럭스":[5,3],"말자하":[6,3],"멜":[7,3],"미스 포츈":[0,4],"나서스":[1,4],"올라프":[2,4],"라칸":[3,4],"렐":[4,4],"세라핀":[5,4],"스미치":[6,4],"스웨인":[7,4],"신드라":[0,5],"타릭":[1,5],"티모":[2,5],"쓰레쉬":[3,5],"트위스티드 페이트":[4,5],"바이":[5,5],"비에고":[6,5],"블라디미르":[7,5],"야스오":[0,6],"요네":[1,6],"요릭":[2,6],"유미":[3,6],"자크":[4,6],"직스":[5,6]};
+var SPRITE = {champ:{f:"assets/champ.webp",c:8,r:9}, item:{f:"assets/item.webp",c:8,r:6}};
+var CH_IMG = {"아리":[0,0],"알룬":[1,0],"아무무":[2,0],"애니":[3,0],"애쉬":[4,0],"오로라":[5,0],"내셔 남작":[6,0],"브라움":[7,0],"브라이어":[0,1],"카밀":[1,1],"문도 박사":[2,1],"드레이븐":[3,1],"에코":[4,1],"이블린":[5,1],"갈리오":[6,1],"가렌":[7,1],"나르":[0,2],"그라가스":[1,2],"그레이브즈":[2,2],"일라오이":[3,2],"잭스":[4,2],"진":[5,2],"징크스":[6,2],"크산테":[7,2],"카이사":[0,3],"카서스":[1,3],"케일":[2,3],"케인":[3,3],"케넨":[4,3],"코부코":[5,3],"레오나":[6,3],"릴리아":[7,3],"루시안":[0,4],"룰루":[1,4],"럭스":[2,4],"말자하":[3,4],"멜":[4,4],"미스 포츈":[5,4],"나서스":[6,4],"니달리":[7,4],"올라프":[0,5],"파이크":[1,5],"키아나":[2,5],"라칸":[3,5],"렐":[4,5],"레넥톤":[5,5],"세라핀":[6,5],"스미치":[7,5],"소나":[0,6],"스웨인":[1,6],"신드라":[2,6],"탈리야":[3,6],"타릭":[4,6],"티모":[5,6],"쓰레쉬":[6,6],"트위스티드 페이트":[7,6],"베인":[0,7],"바이":[1,7],"비에고":[2,7],"블라디미르":[3,7],"야스오":[4,7],"요네":[5,7],"요릭":[6,7],"유미":[7,7],"자크":[0,8],"직스":[1,8]};
 var IT_IMG = {"적응형 투구":[0,0],"대천사의 지팡이":[1,0],"피바라기":[2,0],"푸른 파수꾼":[3,0],"덤불 조끼":[4,0],"B.F. 대검":[5,0],"쇠사슬 조끼":[6,0],"거인의 허리띠":[7,0],"쓸데없이 큰 지팡이":[0,1],"음전자 망토":[1,1],"곡궁":[2,1],"연습용 장갑":[3,1],"여신의 눈물":[4,1],"크라운가드":[5,1],"죽음의 검":[6,1],"용의 발톱":[7,1],"밤의 끝자락":[0,2],"저녁갑주":[1,2],"가고일 돌갑옷":[2,2],"거인 학살자":[3,2],"구인수의 격노검":[4,2],"정의의 손길":[5,2],"마법공학 총검":[6,2],"무한의 대검":[7,2],"이온 충격기":[0,3],"보석 건틀릿":[1,3],"크라켄의 분노":[2,3],"최후의 속삭임":[3,3],"모렐로노미콘":[4,3],"내셔의 이빨":[5,3],"수호자의 맹세":[6,3],"수은":[7,3],"라바돈의 죽음모자":[0,4],"붉은 덩굴정령":[1,4],"쇼진의 창":[2,4],"정령의 형상":[3,4],"굳건한 심장":[4,4],"스테락의 도전":[5,4],"타격대의 철퇴":[6,4],"태양불꽃 망토":[7,4],"도적의 장갑":[0,5],"거인의 결의":[1,5],"공허의 지팡이":[2,5],"워모그의 갑옷":[3,5]};
 
 function spriteTag(kind, name, cls){
@@ -887,6 +997,201 @@ var COMPS = [
   }
 ];
 
+/* ---------- double up meta comps (19.1c) ----------
+   통계: TopMETA 더블업(최근 24시간) / MetaTFT 더블업(Comp Analyzed 1,174,010)
+   코어·대체 아이템: 사이트 메타 덱 데이터 + TopMETA 기물별 추천 조합
+   구조는 COMPS와 같아서 덱 빌더·핵심 아이템 가이드가 그대로 읽습니다. */
+var DUO_COMPS = [
+  {
+    id:"d1", tier:"S+", n:"학살자 비에고", style:"7레벨 리롤", filter:"리롤", diff:"보통",
+    avg:"4.01", t4:"60.3", win:"16.4", pick:"0.28", src:"TopMETA", dmg:"AD",
+    champs:["비에고","요네","브라이어","아무무","야스오","가렌","카밀","케인"],
+    carries:[
+      {c:"비에고", role:"캐리", items:["무한의 대검","스테락의 도전","피바라기"], subs:["거인의 결의","정의의 손길","최후의 속삭임"]},
+      {c:"케인", role:"캐리", items:["정의의 손길","거인의 결의","피바라기"], subs:["무한의 대검","스테락의 도전","밤의 끝자락"]},
+      {c:"아무무", role:"탱커", items:["가고일 돌갑옷","태양불꽃 망토","저녁갑주"], subs:["크라운가드","정령의 형상","수호자의 맹세"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨에서 이자 리롤 (비에고·요네 2성)",
+    pos:"비에고·야스오·아무무를 전열에 몰고, 케인은 측면에서 상대 후열로 보냅니다. 후열에는 요네·카밀을 붙여 학살자 진입이 끊기지 않게 하세요.",
+    tips:[
+      "BF 대검·곡궁은 이 덱이 독점하고, 여신의 눈물·지팡이는 파트너에게 넘기세요. 재료가 겹치면 둘 다 반쪽이 됩니다.",
+      "파트너가 3성을 노리는 1~2코 사본이 내 상점에 뜨면 팀워크 대포로 바로 보냅니다. 내 비에고 사본이 파트너에게 있으면 받아 3성 타이밍을 앞당기세요.",
+      "내가 먼저 이기면 생존한 학살자들이 파트너 보드로 합류합니다. 파트너가 리롤 덱이면 초반 보드를 일부러 강하게 유지해 지원 각을 만드는 편이 좋습니다."
+    ]
+  },
+  {
+    id:"d2", tier:"S", n:"비전 마법사 소나", style:"패스트9", filter:"패스트9", diff:"쉬움",
+    avg:"4.03", t4:"57.4", win:"18.5", pick:"0.08", src:"TopMETA", dmg:"AP",
+    champs:["소나","멜","스미치","문도 박사","레오나","갈리오","크산테","스웨인","니달리"],
+    carries:[
+      {c:"소나", role:"캐리", items:["라바돈의 죽음모자","푸른 파수꾼","적응형 투구"], subs:["보석 건틀릿","대천사의 지팡이","모렐로노미콘"]},
+      {c:"멜", role:"캐리", items:["모렐로노미콘","적응형 투구"], subs:["라바돈의 죽음모자","대천사의 지팡이","이온 충격기"]},
+      {c:"문도 박사", role:"탱커", items:["워모그의 갑옷","굳건한 심장","정령의 형상"], subs:["크라운가드","수호자의 맹세","가고일 돌갑옷"]}
+    ],
+    lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 · 5-1 9레벨(소나 확보 후 롤다운)",
+    pos:"소나·멜은 후열 양 끝, 문도 박사·레오나·크산테를 전열 두 줄로 세워 소나로 가는 진입로를 막습니다. 소나는 저지 불가라 전열에 붙여도 되지만 사거리 10을 살려 최후열이 이득입니다.",
+    tips:[
+      "소나는 7코 콜라보 기물입니다. 9레벨까지 버티는 게 전부라 파트너에게 초반 보드(1~2코 3성 리롤)를 맡기고 나는 이자·연승으로 레벨을 올리세요.",
+      "파트너가 먹은 지팡이·눈물을 보조 무기고로 받아 오는 게 9레벨 롤다운의 핵심입니다.",
+      "체력 1 유예는 한 번뿐입니다. 5-1 롤다운 전 팀 체력이 30 아래라면 8레벨에서 멈추고 4코 2성으로 마무리하세요."
+    ]
+  },
+  {
+    id:"d3", tier:"S", n:"비치 팝 탈리야", style:"패스트9", filter:"패스트9", diff:"쉬움",
+    avg:"4.15", t4:"56.5", win:"14.5", pick:"0.23", src:"TopMETA", dmg:"AP",
+    champs:["탈리야","그레이브즈","파이크","신드라","레넥톤","일라오이","타릭"],
+    carries:[
+      {c:"탈리야", role:"캐리", items:["라바돈의 죽음모자","보석 건틀릿","마법공학 총검"], subs:["대천사의 지팡이","적응형 투구","공허의 지팡이"]},
+      {c:"그레이브즈", role:"캐리", items:["스테락의 도전","타격대의 철퇴","죽음의 검"], subs:["정의의 손길","거인 학살자","거인의 결의"]},
+      {c:"타릭", role:"탱커", items:["저녁갑주","태양불꽃 망토","이온 충격기"], subs:["굳건한 심장","가고일 돌갑옷"]}
+    ],
+    lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 · 5-1 9레벨",
+    pos:"탈리야는 후열 코너, 그레이브즈는 한 칸 앞 측면에서 탈리야로 향하는 돌진을 받아냅니다. 레넥톤·타릭·일라오이는 전열에 붙여 비치 팝 악기(인접 강화)가 캐리에게 닿게 하세요.",
+    tips:[
+      "비치 팝은 3/5/7에서 켜지고 악기가 인접 아군을 강화합니다. 탈리야 옆 칸에 비치 팝 기물을 붙이는 배치가 딜량을 가릅니다.",
+      "타릭은 표본의 82.8%가 무템입니다. 조끼·허리띠는 탈리야 생존템이 급할 때만 쓰고, 남는 방어 재료는 파트너 탱커에게 넘기세요.",
+      "파트너가 AD 덱이면 BF·곡궁을 전부 넘겨 그레이브즈 코어를 맞춰 주고, 나는 지팡이·눈물을 독점합니다."
+    ]
+  },
+  {
+    id:"d4", tier:"A", n:"재주꾼 드레이븐 & 비에고", style:"7레벨 리롤", filter:"리롤", diff:"쉬움",
+    avg:"4.20", t4:"55.5", win:"16.2", pick:"0.08", src:"TopMETA", dmg:"AD",
+    champs:["드레이븐","비에고","요릭","브라움","트위스티드 페이트","요네","카이사","나르"],
+    carries:[
+      {c:"드레이븐", role:"캐리", items:["쇼진의 창","크라켄의 분노","최후의 속삭임"], subs:["무한의 대검","거인의 결의","정의의 손길"]},
+      {c:"비에고", role:"캐리", items:["무한의 대검","스테락의 도전","피바라기"], subs:["거인의 결의","정의의 손길","최후의 속삭임"]},
+      {c:"브라움", role:"탱커", items:["가고일 돌갑옷","덤불 조끼","워모그의 갑옷"], subs:["수호자의 맹세","태양불꽃 망토","용의 발톱"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨 이자 리롤 · 4-5 8레벨",
+    pos:"드레이븐·카이사는 후열 양 끝, 비에고·요네·나르는 전열. 트위스티드 페이트를 드레이븐 바로 뒤에 두어 재주꾼 보조를 붙입니다.",
+    tips:[
+      "드레이븐과 비에고가 둘 다 AD라 곡궁·BF를 두 배로 먹습니다. 파트너는 반드시 AP 덱으로 잡으세요.",
+      "7레벨 리롤이라 대포 충전을 기다렸다가 3성을 노리는 비에고·드레이븐 사본을 파트너와 주고받으면 두 보드가 같이 완성됩니다."
+    ]
+  },
+  {
+    id:"d5", tier:"A", n:"전쟁기계 베인", style:"패스트9", filter:"패스트9", diff:"보통",
+    avg:"4.21", t4:"55.4", win:"14.9", pick:"0.35", src:"TopMETA", dmg:"AD",
+    champs:["베인","파이크","그레이브즈","트위스티드 페이트","나르","타릭","올라프"],
+    carries:[
+      {c:"베인", role:"캐리", items:["무한의 대검","구인수의 격노검","크라켄의 분노"], subs:["최후의 속삭임","거인 학살자","죽음의 검"]},
+      {c:"파이크", role:"캐리", items:["스테락의 도전","타격대의 철퇴","밤의 끝자락"], subs:["죽음의 검","정의의 손길","도적의 장갑"]},
+      {c:"나르", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"], subs:["태양불꽃 망토","굳건한 심장","정령의 형상"]}
+    ],
+    lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 · 5-1 9레벨",
+    pos:"베인은 후열 코너, 파이크는 측면에서 처형각을 봅니다. 전쟁기계 근접(나르·올라프)을 전열에 세워 베인에게 붙는 적을 끊으세요.",
+    tips:[
+      "베인은 구인수의 격노검과 크라켄으로 공격 속도를 쌓아야 힘이 나옵니다. 곡궁이 남으면 파트너보다 이 덱에 먼저 몰아주세요.",
+      "파이크는 5코라 8레벨 이후에 뜹니다. 9레벨 전에는 타릭·트페로 버티고, 대포로 파이크 사본을 받으면 바로 2성으로 띄우세요."
+    ]
+  },
+  {
+    id:"d6", tier:"A", n:"일류 비트 드레이븐", style:"7레벨 리롤", filter:"리롤", diff:"쉬움",
+    avg:"4.22", t4:"55.6", win:"13.7", pick:"0.15", src:"TopMETA", dmg:"AD",
+    champs:["드레이븐","카이사","베인","스웨인","일라오이","올라프"],
+    carries:[
+      {c:"카이사", role:"캐리", items:["무한의 대검","거인 학살자","최후의 속삭임"], subs:["죽음의 검","구인수의 격노검","크라켄의 분노"]},
+      {c:"드레이븐", role:"캐리", items:["쇼진의 창","크라켄의 분노","최후의 속삭임"], subs:["무한의 대검","거인의 결의","정의의 손길"]},
+      {c:"스웨인", role:"탱커", items:["이온 충격기","태양불꽃 망토","덤불 조끼"], subs:["도적의 장갑","수호자의 맹세","가고일 돌갑옷"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨 · 4-5 8레벨",
+    pos:"카이사·드레이븐은 후열 양 끝, 베인은 반대편 코너에 두어 광역 스킬 피해를 나눕니다. 스웨인·일라오이·올라프를 전열에 세워 일류 비트 보너스를 받으세요.",
+    tips:["캐리가 셋이라 아이템이 모자랍니다. 대포·보조 무기고로 BF·곡궁을 파트너에게서 끌어오는 게 이 덱의 승부처입니다."]
+  },
+  {
+    id:"d7", tier:"A", n:"경호대 잭스", style:"6레벨 리롤", filter:"리롤", diff:"쉬움",
+    avg:"4.24", t4:"54.0", win:"14.9", pick:"0.41", src:"TopMETA", dmg:"혼합",
+    champs:["잭스","세라핀","케넨","릴리아","나서스","크산테","레오나","바이"],
+    carries:[
+      {c:"잭스", role:"캐리", items:["거인의 결의","스테락의 도전","피바라기"], subs:["정의의 손길","굳건한 심장","무한의 대검"]},
+      {c:"세라핀", role:"캐리", items:["라바돈의 죽음모자","보석 건틀릿","대천사의 지팡이"], subs:["푸른 파수꾼","공허의 지팡이","이온 충격기"]},
+      {c:"크산테", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"], subs:["굳건한 심장","정령의 형상","수호자의 맹세"]}
+    ],
+    lv:"1-4 4레벨 · 2-7 5레벨에서 잭스 3성 · 3-2 6레벨에서 세라핀·케넨 3성",
+    pos:"잭스는 전열 중앙, 세라핀은 잭스 바로 뒤. 경호대 유닛을 전열에 몰아 적의 첫 스킬을 나눠 받게 하세요.",
+    note:"TopMETA 더블업 표본은 경호대 코어 4기물(나서스·레오나·케넨·릴리아)만 보여 줍니다. 불러오기가 되도록 사이트의 경호대 잭스 8기물 보드로 채웠습니다.",
+    tips:["1~2코 3성 리롤이라 초반 라운드를 가장 강하게 가져가는 덱입니다. 파트너에게 4코 이상 사본을 몰아주고 나는 1~2코 3성으로 체력을 벌어 주세요."]
+  },
+  {
+    id:"d8", tier:"A", n:"무법자 이블린", style:"6레벨 리롤", filter:"리롤", diff:"쉬움",
+    avg:"4.25", t4:"55.6", win:"13.5", pick:"0.25", src:"TopMETA", dmg:"혼합",
+    champs:["이블린","그레이브즈","키아나","그라가스","오로라","에코","크산테","케넨"],
+    carries:[
+      {c:"이블린", role:"캐리", items:["쇼진의 창","내셔의 이빨","라바돈의 죽음모자"], subs:["대천사의 지팡이","모렐로노미콘","보석 건틀릿"]},
+      {c:"키아나", role:"캐리", items:["정의의 손길","죽음의 검","타격대의 철퇴"], subs:["무한의 대검","거인의 결의","스테락의 도전"]},
+      {c:"그라가스", role:"탱커", items:["크라운가드","워모그의 갑옷","정령의 형상"], subs:["태양불꽃 망토","가고일 돌갑옷","수호자의 맹세"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 이자 리롤(이블린·키아나 3성) · 4-5 8레벨",
+    pos:"이블린은 전투 시작에 대상 뒤로 순간이동하니 측면에 홀로 두고, 키아나·그레이브즈는 정면에서 압박합니다. 그라가스·크산테는 전열 중앙.",
+    tips:[
+      "이블린과 키아나가 둘 다 3성 리롤 대상입니다. 대포로 사본을 주고받으면 두 사람이 같은 기물 풀을 나눠 3성이 훨씬 빨라집니다.",
+      "무법자는 2/3/4/5에서 켜집니다. 5 무법자를 맞추는 순간이 이 덱의 마무리라, 무법자 5번째 기물이 파트너 손에 있다면 교환을 요청하세요."
+    ]
+  },
+  {
+    id:"d9", tier:"S", n:"안무가 아리 & 알룬", style:"표준", filter:"표준", diff:"보통",
+    avg:"4.12", t4:"56.1", win:"16.0", pick:"", src:"MetaTFT", dmg:"AP",
+    champs:["아리","알룬","라칸","가렌","레오나","말자하","요네"],
+    carries:[
+      {c:"아리", role:"캐리", items:["라바돈의 죽음모자","대천사의 지팡이","푸른 파수꾼"], subs:["보석 건틀릿","공허의 지팡이","모렐로노미콘"]},
+      {c:"알룬", role:"캐리", items:["보석 건틀릿","공허의 지팡이","모렐로노미콘"], subs:["라바돈의 죽음모자","내셔의 이빨","이온 충격기"]},
+      {c:"레오나", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","태양불꽃 망토"], subs:["워모그의 갑옷","용의 발톱","수호자의 맹세"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨 · 4-5 8레벨 · 5-1 9레벨",
+    pos:"아리와 알룬은 후열에 대각선으로 나눠 배치해 광역 스킬을 피합니다. 가렌·라칸·레오나를 전열 두 줄로 세워 아리에게 붙는 적을 끊으세요.",
+    tips:["지팡이·눈물을 둘 다 먹는 AP 덱입니다. 파트너는 반드시 AD 덱으로 잡고, 곡궁 3개가 나오면 파트너에게 밀어 주세요."]
+  },
+  {
+    id:"d10", tier:"A", n:"클래식 재즈 진", style:"패스트9", filter:"패스트9", diff:"보통",
+    avg:"4.17", t4:"55.1", win:"15.6", pick:"", src:"MetaTFT", dmg:"혼합",
+    champs:["진","블라디미르","나서스","갈리오","루시안","크산테","쓰레쉬","스미치"],
+    carries:[
+      {c:"진", role:"캐리", items:["무한의 대검","최후의 속삭임","거인 학살자"], subs:["죽음의 검","크라켄의 분노","구인수의 격노검"]},
+      {c:"블라디미르", role:"캐리", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"], subs:["공허의 지팡이","크라운가드","모렐로노미콘"]},
+      {c:"크산테", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"], subs:["굳건한 심장","정령의 형상","수호자의 맹세"]}
+    ],
+    lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 50골드 롤다운 · 5-1 9레벨",
+    pos:"진은 후열 구석, 쓰레쉬는 진 바로 앞. 블라디미르는 전열 2선에서 흡혈로 버티고, 스미치는 광역 화상으로 진의 마무리를 돕습니다.",
+    tips:["진(AD)과 블라디미르(AP)가 재료를 나눠 먹는 혼합 덱입니다. 파트너가 한쪽 색(예: AP)을 독점하려 하면 이 덱은 반대 색으로 맞춰 주세요."]
+  },
+  {
+    id:"d11", tier:"A", n:"전쟁기계 애쉬", style:"6레벨 리롤", filter:"리롤", diff:"쉬움",
+    avg:"4.13", t4:"58.2", win:"14.0", pick:"", src:"MetaTFT", dmg:"AD",
+    champs:["애쉬","타릭","자크","요릭","바이","직스","신드라"],
+    carries:[
+      {c:"애쉬", role:"캐리", items:["구인수의 격노검","최후의 속삭임","죽음의 검"], subs:["거인 학살자","크라켄의 분노","수은"]},
+      {c:"자크", role:"탱커", items:["태양불꽃 망토","가고일 돌갑옷","워모그의 갑옷"], subs:["덤불 조끼","용의 발톱","정령의 형상"]}
+    ],
+    lv:"3-2 6레벨 · 4-1 7레벨에서 애쉬 2성 · 5-1 8레벨",
+    pos:"애쉬는 후열 코너, 직스와 신드라는 반대편에 둡니다. 타릭·자크·요릭을 전열에 세워 애쉬로 향하는 진입로를 막으세요.",
+    tips:["순방률 58.2%로 안정적인 대신 1등률이 낮은 덱입니다. 파트너가 상위권을 노리는 덱(패스트9 AP)이면 체력 관리 역할을 맡기 좋습니다."]
+  }
+];
+
+/* ---------- 추천 듀오 짝꿍 (겹치는 기물 수는 화면에서 자동 계산) ---------- */
+var DUO_PAIRS = [
+  {
+    a:"d1", b:"d2", h:"AD 7레벨 리롤 ↔ AP 패스트9",
+    split:"BF 대검·곡궁·조끼 → 학살자 비에고 / 지팡이·여신의 눈물 → 비전 마법사 소나",
+    why:"한 명이 6~7레벨에서 보드를 굳히는 동안 다른 한 명이 이자로 9레벨을 찍는, 체력 관리가 가장 편한 조합입니다. 기물이 하나도 겹치지 않아 상점 경쟁도 없습니다."
+  },
+  {
+    a:"d7", b:"d3", h:"1~2코 리롤 ↔ AP 패스트9",
+    split:"조끼·허리띠 → 경호대 잭스 / 지팡이·눈물 → 비치 팝 탈리야",
+    why:"초반에 강한 리롤 덱이 팀 체력을 벌어 주고, 후반에는 9레벨 AP 덱이 마무리하는 전형적인 역할 분담입니다. 잭스 덱은 1~2코만 보므로 탈리야 덱의 4·5코 상점을 건드리지 않습니다."
+  },
+  {
+    a:"d5", b:"d9", h:"원거리 AD ↔ AP 안무가",
+    split:"곡궁·BF → 전쟁기계 베인 / 지팡이·눈물 → 안무가 아리",
+    why:"베인·아리 모두 후열 캐리라 재료가 겹치지 않고, 전열은 나르·가렌이 나눠 받습니다. 두 덱 모두 순방률 55%대라 함께 4등 안에 들기 쉽습니다."
+  },
+  {
+    a:"d6", b:"d8", h:"일류 비트 AD ↔ 무법자 혼합",
+    split:"BF·곡궁 → 카이사·드레이븐 / 지팡이 → 이블린",
+    why:"둘 다 6~7레벨 리롤이라 초반 라운드를 강하게 가져갑니다. 골드 소모가 큰 조합이니 대포로 사본을 주고받아 3성 비용을 줄이는 게 핵심입니다."
+  }
+];
+
 /* ---------- odds & patch ---------- */
 var ODDS = [
   {lv:3,  v:[75,25,0,0,0]},
@@ -915,6 +1220,7 @@ var PATCH = [
 var state = {
   tab:"tier",
   tier:"전체", style:"전체", q:"",
+  duoTier:"전체", duoStyle:"전체", duoQ:"",
   itemComp:[], itemCat:"전체", itemQ:"",
   board:new Array(28).fill(null),
   pickCell:-1, pickQ:"", pickCost:"전체",
@@ -1008,8 +1314,8 @@ function traitChipsOf(names){
   }).join("");
 }
 
-function compDetailHTML(c){
-  var carries = c.carries.map(function(x){
+function carriesHTML(c){
+  return c.carries.map(function(x){
     return '<div class="carryline"><span class="who">' + esc(x.c) +
       (x.role ? '<span class="ig-role ' + (x.role === "탱커" ? "tank" : "carry") + '">' + esc(x.role) + "</span>" : "") + "</span>" +
       x.items.map(function(i){ return itmHTML(i); }).join("") + "</div>" +
@@ -1018,6 +1324,10 @@ function compDetailHTML(c){
           x.subs.map(function(i){ return '<span class="itm sub">' + itPic(i) + esc(i) + "</span>"; }).join("") + "</div>"
         : "");
   }).join("");
+}
+
+function compDetailHTML(c){
+  var carries = carriesHTML(c);
   return '' +
     '<div class="krow"><div class="k">핵심 유닛</div><div class="v">' +
       c.carries.map(function(x){ return esc(x.c); }).join(" · ") + "</div></div>" +
@@ -1079,6 +1389,122 @@ function toggleComp(id, el){
     detail.removeAttribute("hidden");
     el.classList.add("open");
   }
+}
+
+/* =========================================================
+   4b. DOUBLE UP
+   ========================================================= */
+function duoById(id){
+  for(var i = 0; i < DUO_COMPS.length; i++){ if(DUO_COMPS[i].id === id) return DUO_COMPS[i]; }
+  return null;
+}
+
+function unitOverlap(a, b){
+  if(!a || !b) return [];
+  return a.champs.filter(function(n){ return b.champs.indexOf(n) >= 0; });
+}
+
+function partnerOf(id){
+  for(var i = 0; i < DUO_PAIRS.length; i++){
+    var p = DUO_PAIRS[i];
+    if(p.a === id || p.b === id){
+      var a = duoById(p.a), b = duoById(p.b);
+      var other = duoById(p.a === id ? p.b : p.a);
+      if(other) return other.n + " · 겹치는 기물 " + unitOverlap(a, b).length + "";
+    }
+  }
+  return "";
+}
+
+function renderDuoChips(){
+  var tiers = ["전체","S+","S","A"];
+  $("#duoTierChips").innerHTML = tiers.map(function(t){
+    return '<button class="chip' + (state.duoTier === t ? " on" : "") + '" data-act="duoTierF" data-v="' + t + '">' + t + "</button>";
+  }).join("");
+  var styles = ["전체","리롤","패스트9","표준"];
+  $("#duoStyleChips").innerHTML = styles.map(function(t){
+    return '<button class="chip' + (state.duoStyle === t ? " on" : "") + '" data-act="duoStyleF" data-v="' + t + '">' + t + "</button>";
+  }).join("");
+}
+
+function duoSummary(){
+  var cnt = { "S+":0, "S":0, "A":0 };
+  DUO_COMPS.forEach(function(c){ if(cnt[c.tier] !== undefined) cnt[c.tier]++; });
+  $("#duoSum").textContent = "더블업 " + DUO_COMPS.length + "덱 · S+ " + cnt["S+"] + " · S " + cnt["S"] + " · A " + cnt["A"];
+}
+
+function duoDetailHTML(c){
+  return '' +
+    '<div class="krow"><div class="k">핵심 유닛</div><div class="v">' +
+      c.carries.map(function(x){ return esc(x.c); }).join(" · ") + "</div></div>" +
+    '<div class="krow"><div class="k">코어 템</div><div class="v">' + carriesHTML(c) + "</div></div>" +
+    '<div class="krow"><div class="k">레벨링</div><div class="v">' + esc(c.lv) + " · 난이도 " + esc(c.diff) + "</div></div>" +
+    '<div class="krow"><div class="k">배치</div><div class="v">' + esc(c.pos) + "</div></div>" +
+    '<div class="krow"><div class="k">듀오 팁</div><div class="v"><ul class="dtips">' +
+      c.tips.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div></div>" +
+    (c.note ? '<div class="krow"><div class="k">참고</div><div class="v">' + esc(c.note) + "</div></div>" : "") +
+    '<div class="krow"><div class="k">특성</div><div class="v"><div class="traitline">' + traitChipsOf(c.champs) + "</div></div></div>" +
+    (partnerOf(c.id) ? '<div class="krow"><div class="k">짝꿍</div><div class="v">' + esc(partnerOf(c.id)) + "</div></div>" : "") +
+    '<button class="btn cy" style="margin-top:4px" data-act="dload" data-v="' + c.id + '">🧩 덱 빌더로 불러오기</button>';
+}
+
+function renderDuo(){
+  var q = state.duoQ.trim().toLowerCase();
+  var list = DUO_COMPS.filter(function(c){
+    if(state.duoTier !== "전체" && c.tier !== state.duoTier) return false;
+    if(state.duoStyle !== "전체" && c.filter !== state.duoStyle) return false;
+    if(q){
+      var hay = [c.n, c.style, c.champs.join(" "), c.carries.map(function(x){ return x.c; }).join(" ")].join(" ").toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var box = $("#duoList");
+  if(!list.length){
+    box.innerHTML = '<div class="empty-msg">조건에 맞는 더블업 덱이 없습니다.<br/>검색어나 필터를 바꿔 보세요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(c){
+    return '<article class="dcard' + (c.tier === "S+" ? " best" : "") + '" data-act="dcomp" data-v="' + c.id + '">' +
+      '<div class="comp-top">' +
+        '<span class="tier ' + tierClass(c.tier) + '">' + c.tier + "</span>" +
+        '<div class="comp-name">' + esc(c.n) + "</div>" +
+        '<span class="chev">▼</span>' +
+      "</div>" +
+      '<div class="dstats">' +
+        "<span>평균 <b>" + c.avg + "</b>등</span>" +
+        "<span>순방 <b>" + c.t4 + "%</b></span>" +
+        (c.win ? "<span>1등 <b>" + c.win + "%</b></span>" : "") +
+        '<span class="tag">' + esc(c.style) + "</span>" +
+        '<span class="dsrc">' + esc(c.src) + "</span>" +
+        (c.pick ? '<span class="dlock">픽률 ' + esc(c.pick) + "</span>" : "") +
+      "</div>" +
+      '<div class="champs">' + c.champs.map(function(n){ return chHTML(n); }).join("") + "</div>" +
+      '<div class="comp-detail" hidden>' + duoDetailHTML(c) + "</div>" +
+    "</article>";
+  }).join("");
+}
+
+function renderDuoPairs(){
+  var box = $("#duoPairs");
+  box.innerHTML = DUO_PAIRS.map(function(p){
+    var a = duoById(p.a), b = duoById(p.b);
+    if(!a || !b) return "";
+    var ov = unitOverlap(a, b);
+    var ovHTML = ov.length
+      ? '<span class="ov warn">겹치는 기물 ' + ov.length + "</span>"
+      : '<span class="ov ok">겹치는 기물 0</span>';
+    return '<div class="pair">' +
+      '<div class="pair-top"><div class="pair-h">' + esc(p.h) + "</div>" + ovHTML + "</div>" +
+      '<div class="pair-grid">' +
+        '<div class="pair-side"><div class="ps-t">' + esc(a.dmg) + " · " + esc(a.style) + '</div><div class="ps-n">' + esc(a.n) + '</div><div class="ps-m">평균 ' + esc(a.avg) + "등 · 순방 " + esc(a.t4) + "%</div></div>" +
+        '<div class="pair-mid">🤝</div>' +
+        '<div class="pair-side"><div class="ps-t">' + esc(b.dmg) + " · " + esc(b.style) + '</div><div class="ps-n">' + esc(b.n) + '</div><div class="ps-m">평균 ' + esc(b.avg) + "등 · 순방 " + esc(b.t4) + "%</div></div>" +
+      "</div>" +
+      '<div class="pair-foot"><b>분업</b> ' + esc(p.split) + "<br/><b>왜</b> " + esc(p.why) +
+        (ov.length ? "<br/><b>겹침</b> " + esc(ov.join(", ")) : "") + "</div>" +
+    "</div>";
+  }).join("");
 }
 
 /* =========================================================
@@ -1207,6 +1633,7 @@ function uniqueUnits(){
 /* ---------- deck: core item guide ---------- */
 function compById(id){
   for(var i = 0; i < COMPS.length; i++){ if(COMPS[i].id === id) return COMPS[i]; }
+  for(var j = 0; j < DUO_COMPS.length; j++){ if(DUO_COMPS[j].id === id) return DUO_COMPS[j]; }
   return null;
 }
 function detectComp(){
@@ -1215,7 +1642,7 @@ function detectComp(){
   var on = {};
   units.forEach(function(u){ on[u.n] = 1; });
   var best = null, bestScore = 0, bestHit = 0;
-  COMPS.forEach(function(c){
+  COMPS.concat(DUO_COMPS).forEach(function(c){
     var hit = 0;
     c.champs.forEach(function(n){ if(on[n]) hit++; });
     var score = hit / c.champs.length;
@@ -1670,6 +2097,24 @@ document.addEventListener("click", function(e){
       loadComp(v);
       break;
 
+    /* double up */
+    case "dcomp":
+      toggleComp(v, el);
+      break;
+    case "dload":
+      loadComp(v);
+      break;
+    case "duoTierF":
+      state.duoTier = v;
+      renderDuoChips();
+      renderDuo();
+      break;
+    case "duoStyleF":
+      state.duoStyle = v;
+      renderDuoChips();
+      renderDuo();
+      break;
+
     /* items */
     case "pickcomp":
       pickComponent(v);
@@ -1755,6 +2200,9 @@ document.addEventListener("input", function(e){
   }else if(id === "chQ"){
     state.pickQ = e.target.value;
     renderPickList();
+  }else if(id === "duoQ"){
+    state.duoQ = e.target.value;
+    renderDuo();
   }
 });
 
@@ -1764,6 +2212,10 @@ document.addEventListener("input", function(e){
 renderTierChips();
 renderComps();
 renderTierSummary();
+renderDuoChips();
+renderDuo();
+renderDuoPairs();
+duoSummary();
 renderCompGrid();
 renderItemCats();
 renderItemList();
