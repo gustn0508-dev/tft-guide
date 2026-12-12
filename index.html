@@ -434,7 +434,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
         <button class="btn ghost" data-act="copy">📋 텍스트 복사</button>
         <button class="btn ghost" data-act="reset">↺ 초기화</button>
       </div>
-      <p class="note">빈 칸을 탭하면 챔피언을 고를 수 있고, 배치된 유닛을 탭하면 성급 변경·제거를 할 수 있어요. 티어표의 <b>덱 빌더로 불러오기</b>를 누르면 메타 조합이 그대로 채워집니다.</p>
+      <p class="note">빈 칸을 탭하면 챔피언을 고를 수 있고, 배치된 유닛을 탭하면 성급 변경·제거를 할 수 있어요. 티어표의 <b>덱 빌더로 불러오기</b>를 누르면 메타 조합이 그대로 채워집니다.<br/>보드 위 <b>핵심 아이템</b> 카드는 그 조합 캐리·탱커의 코어 3신기와 대체 아이템입니다. 아이템을 탭하면 조합법과 설명이 열립니다.</p>
     </section>
 
     <!-- ===== 가이드 ===== -->
@@ -1219,11 +1219,11 @@ function detectComp(){
     var hit = 0;
     c.champs.forEach(function(n){ if(on[n]) hit++; });
     var score = hit / c.champs.length;
-    if(hit >= 2 && (score > bestScore || (score === bestScore && hit > bestHit))){
+    if(hit >= 3 && (score > bestScore || (score === bestScore && hit > bestHit))){
       bestScore = score; bestHit = hit; best = c;
     }
   });
-  return bestScore >= 0.5 ? best : null;
+  return best;
 }
 function guideComp(){
   if(!uniqueUnits().length) return null;
