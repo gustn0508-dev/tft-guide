@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0a0f1c"/>
+<meta name="description" content="롤토체스 시즌 19 패치 19.1c 올인원 가이드 — 메타 티어표, 아이템 조합 계산기, 모바일 덱 빌더, 레벨업 가이드"/>
+<title>롤토체스 올인원 · 시즌 19 (19.1c)</title>
+<style>
+:root{
+  --bg:#0a0f1c; --bg2:#060a13;
+  --card:#121a2d; --card2:#16203a;
+  --line:rgba(255,255,255,.075);
+  --gold:#c89b3c; --gold2:#f2cf7d;
+  --cyan:#0ac8b9;
+  --txt:#e9eefc; --muted:#8494b4;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.01em;
+  overscroll-behavior-y:contain; -webkit-text-size-adjust:100%;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(620px 400px at 10% -10%, rgba(200,155,60,.20), transparent 70%),
+    radial-gradient(560px 420px at 94% 2%, rgba(10,200,185,.14), transparent 70%),
+    radial-gradient(760px 520px at 50% 108%, rgba(58,88,196,.18), transparent 72%),
+    linear-gradient(180deg,#0a0f1c,#060a13 85%);
+}
+body.locked{overflow:hidden}
+.app{max-width:520px; margin:0 auto; padding:0 14px calc(96px + env(safe-area-inset-bottom));}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:10px;
+  margin:0 -14px; padding:12px 14px 10px;
+  background:linear-gradient(180deg,rgba(7,11,20,.98) 62%,rgba(7,11,20,.72));
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,155,60,.16);
+}
+.logo{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
+  background:linear-gradient(150deg,#1b2742,#0e1626);
+  border:1px solid rgba(200,155,60,.45);
+  box-shadow:0 0 18px rgba(200,155,60,.18);
+}
+.hdr h1{margin:0;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.hdr p{margin:1px 0 0;font-size:11px;color:var(--muted)}
+.pt{color:var(--gold2);font-weight:700}
+.hdr-badge{
+  font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:9px;color:#f7e3ad;
+  background:rgba(200,155,60,.14);border:1px solid rgba(200,155,60,.35);white-space:nowrap;
+}
+
+/* ---------- common ---------- */
+.view{display:none; animation:fade .22s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 0 10px}
+.sec-h h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.sec-h span{font-size:11px;color:var(--muted)}
+.note{font-size:11px;color:#6f7d9c;line-height:1.55;margin:12px 2px 0}
+.inp{
+  width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:12px;
+  color:var(--txt);font:inherit;font-size:14px;padding:11px 13px;outline:none;
+}
+.inp:focus{border-color:rgba(10,200,185,.55);box-shadow:0 0 0 3px rgba(10,200,185,.10)}
+.inp::placeholder{color:#5f6d8c}
+.flabel{font-size:10.5px;font-weight:800;color:#6d7c9c;letter-spacing:.06em;margin:12px 0 6px}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:650;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);color:#a9b6d4;cursor:pointer;
+}
+.chip.on{
+  background:linear-gradient(160deg,rgba(200,155,60,.30),rgba(200,155,60,.10));
+  border-color:rgba(240,201,106,.62);color:#f9e7b4;
+}
+.chips.cy .chip.on{
+  background:linear-gradient(160deg,rgba(10,200,185,.26),rgba(10,200,185,.08));
+  border-color:rgba(10,200,185,.58);color:#9df3ec;
+}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--r);padding:14px;
+}
+.btn{font:inherit;cursor:pointer;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gold{background:linear-gradient(160deg,#e6bb60,#c89b3c);color:#1a1204;border:0;padding:12px 14px;font-size:13.5px;width:100%}
+.btn.cy{background:linear-gradient(160deg,#12d9c8,#079a8e);color:#02110f;border:0;padding:12px 14px;font-size:13.5px;width:100%}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfdaf2;padding:11px 12px;font-size:13px}
+.btn:active{transform:scale(.985)}
+.btn.danger{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#ffb4b4;padding:11px 12px;font-size:13px}
+
+/* ---------- tier list ---------- */
+.comp{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;
+}
+.comp::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(150px 70px at 100% 0%,rgba(200,155,60,.10),transparent 70%);
+}
+.comp.splus{border-color:rgba(240,201,106,.45);box-shadow:0 10px 30px -20px rgba(240,201,106,.55)}
+.comp-top{display:flex;align-items:flex-start;gap:9px;position:relative;z-index:1}
+.tier{
+  flex:0 0 auto;font-weight:900;font-size:12px;padding:3px 8px;border-radius:8px;letter-spacing:.01em;
+  margin-top:1px;
+}
+.t-Sp{background:linear-gradient(135deg,#ff6a3d,#c89b3c);color:#160d02}
+.t-S{background:linear-gradient(135deg,#f2cf7d,#c89b3c);color:#20180a}
+.t-A{background:linear-gradient(135deg,#0ac8b9,#0a8f8a);color:#04120f}
+.t-B{background:#3b4a68;color:#cfe0ff}
+.comp-name{flex:1;font-weight:750;font-size:14.5px;line-height:1.32;letter-spacing:-.02em}
+.chev{color:#6c7ca0;font-size:11px;margin-top:3px;transition:transform .2s}
+.comp.open .chev{transform:rotate(180deg)}
+.stats{display:flex;align-items:center;gap:9px;margin:7px 0 9px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.stats b{color:#e4ecff;font-weight:750}
+.tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(10,200,185,.12);color:#7fe6df;border:1px solid rgba(10,200,185,.24)}
+.champs{display:flex;flex-wrap:wrap;gap:5px}
+.ch{font-size:11.5px;font-weight:650;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#cfdaf2;white-space:nowrap}
+.ch.c1{border-color:rgba(139,150,168,.42);color:#c6cedb}
+.ch.c2{border-color:rgba(74,222,128,.42);color:#b9f3cd}
+.ch.c3{border-color:rgba(56,189,248,.42);color:#b6e6ff}
+.ch.c4{border-color:rgba(192,132,252,.46);color:#ddc4ff}
+.ch.c5{border-color:rgba(251,191,36,.52);color:#ffe6a8}
+.comp-detail{margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.10);position:relative;z-index:1}
+.krow{display:flex;gap:9px;margin-bottom:9px;font-size:12.5px;line-height:1.5}
+.krow .k{flex:0 0 52px;font-size:11px;color:var(--gold2);font-weight:800;padding-top:2px}
+.krow .v{flex:1;color:#c6d2ec}
+.carryline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.carryline .who{font-size:11.5px;font-weight:800;color:#e9f0ff}
+.itm{font-size:11px;padding:2px 7px;border-radius:7px;background:rgba(10,200,185,.10);border:1px solid rgba(10,200,185,.24);color:#8ff0e8}
+.traitline{display:flex;flex-wrap:wrap;gap:5px}
+.tr{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#b7c4de}
+.tr.on{color:#0a0f1c;font-weight:900}
+
+/* ---------- items ---------- */
+.cmp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.cmp{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 3px 8px;border-radius:13px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:#cfdaf2;font:inherit;cursor:pointer;
+}
+.cmp.on{border-color:rgba(240,201,106,.78);background:linear-gradient(170deg,rgba(200,155,60,.24),rgba(200,155,60,.05));box-shadow:0 0 0 1px rgba(240,201,106,.22)}
+.cmp-ic{width:33px;height:33px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#08101c;background:var(--cc)}
+.cmp-n{font-size:9.5px;font-weight:750;line-height:1.15;text-align:center}
+.cmp-s{font-size:8.5px;color:#8494b4;text-align:center}
+.recipe{
+  margin-top:12px;border-radius:14px;padding:12px;
+  border:1px solid rgba(10,200,185,.30);
+  background:linear-gradient(170deg,rgba(10,200,185,.11),rgba(10,200,185,.02));
+}
+.recipe.empty{border-style:dashed;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.025);text-align:center;color:#7e8cab;font-size:12.5px;padding:18px 12px}
+.rname{font-size:16px;font-weight:850;color:#8ff2ea;letter-spacing:-.02em}
+.rsub{font-size:11px;color:#7c8dab;margin:3px 0 8px}
+.rstat{font-size:12px;font-weight:700;color:#e6eeff;line-height:1.5}
+.reff{font-size:12px;color:#b9c6e0;margin-top:5px;line-height:1.5}
+.rrec{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.ilist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.icard{
+  text-align:left;padding:10px;border-radius:13px;background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;
+}
+.icard .in{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+.icard .ia{font-size:10.5px;color:#7f8eae;margin-top:3px;line-height:1.35}
+.icard .ic{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:5px;margin-bottom:5px}
+.k-att{background:rgba(239,120,80,.16);color:#ffb59b}
+.k-ap{background:rgba(192,132,252,.16);color:#dcc4ff}
+.k-def{background:rgba(96,165,250,.16);color:#b6cfff}
+.k-uti{background:rgba(10,200,185,.16);color:#8ff0e8}
+.empty-msg{font-size:12.5px;color:#7e8cab;text-align:center;padding:22px 10px}
+
+/* ---------- deck builder ---------- */
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cell{
+  aspect-ratio:1/1.08;min-height:42px;border-radius:10px;border:1px dashed rgba(255,255,255,.13);
+  background:rgba(255,255,255,.02);color:#4d5b78;font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0;overflow:hidden;cursor:pointer;
+}
+.cell.front{border-color:rgba(239,120,80,.18);background:rgba(239,120,80,.05)}
+.cell.back{border-color:rgba(56,189,248,.16);background:rgba(56,189,248,.045)}
+.cell .plus{font-size:15px;opacity:.5}
+.cell.filled{border-style:solid;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+.cell.filled.c1{border-color:#8b96a8}
+.cell.filled.c2{border-color:#4ade80;box-shadow:0 0 10px -4px #4ade80}
+.cell.filled.c3{border-color:#38bdf8;box-shadow:0 0 10px -4px #38bdf8}
+.cell.filled.c4{border-color:#c084fc;box-shadow:0 0 10px -4px #c084fc}
+.cell.filled.c5{border-color:#fbbf24;box-shadow:0 0 12px -3px #fbbf24}
+.cell .cn{font-size:10px;font-weight:800;line-height:1.05;max-width:100%;white-space:nowrap;letter-spacing:-.05em;color:#eef3ff}
+.cell .st{font-size:7.5px;color:#fbbf24;letter-spacing:-1.5px;margin-top:1px}
+.syn{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;min-height:34px}
+.syn::-webkit-scrollbar{display:none}
+.syn-chip{
+  flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;
+  padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid var(--line);color:#7f8dab;
+}
+.syn-chip .dot{width:6px;height:6px;border-radius:2px;background:var(--tc);opacity:.28}
+.syn-chip .cnt{font-size:10.5px;color:#7f8dab;font-weight:750}
+.syn-chip.on{color:#eaf1ff;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
+.syn-chip.on .dot{opacity:1;box-shadow:0 0 9px var(--tc)}
+.syn-chip.on .cnt{color:#fff}
+.syn-empty{font-size:11.5px;color:#6f7d9c;padding:8px 2px}
+.board-legend{display:flex;justify-content:space-between;font-size:10px;color:#6b7a9a;margin:7px 2px 0}
+.deck-meta{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 0}
+.mstat{flex:1 1 30%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.mstat b{display:block;font-size:15px;font-weight:850;color:#f0c96a;line-height:1.2}
+.mstat span{font-size:10px;color:#7d8cab}
+.deck-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* ---------- guide ---------- */
+.gcard{margin-bottom:10px}
+.gcard h3{margin:0 0 3px;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.gcard h3 .ico{font-size:14px}
+.gcard p{margin:6px 0 0;font-size:12.5px;color:#bfcbdf;line-height:1.6}
+table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11.5px;margin-top:8px}
+.odds th{font-size:9.5px;color:#7d8cab;font-weight:800;padding:2px 0}
+.odds td{padding:6px 1px;text-align:center;background:rgba(255,255,255,.045);font-weight:700}
+.odds tr td:first-child{border-radius:8px 0 0 8px;color:#f0c96a;font-weight:900}
+.odds tr td:last-child{border-radius:0 8px 8px 0}
+.odds td.z{color:#3f4b64;background:rgba(255,255,255,.02)}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.timing .t{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px}
+.timing .t b{display:block;font-size:12px;color:#f0c96a;font-weight:800;margin-bottom:3px}
+.timing .t span{font-size:11px;color:#b3c0d8;line-height:1.45;display:block}
+.patchrow{display:flex;gap:8px;font-size:12.5px;line-height:1.5;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.patchrow:last-child{border-bottom:0}
+.pdir{flex:0 0 22px;font-weight:900;font-size:11px;padding-top:2px}
+.up{color:#4ade80}.down{color:#f87171}.mid{color:#93b4ff}
+
+/* ---------- tabbar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:520px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(7,11,20,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(200,155,60,.22);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.tabbar button{
+  background:none;border:0;font:inherit;color:#7f8db0;font-size:10.5px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:12px;cursor:pointer;
+}
+.tabbar button .ico{font-size:19px;line-height:1}
+.tabbar button.on{color:#f2cf7d}
+.tabbar button.on .ico{filter:drop-shadow(0 0 7px rgba(240,201,106,.55))}
+
+/* ---------- sheet / toast ---------- */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(3,6,12,.68);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.sheet-backdrop.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;z-index:70;
+  background:#0f1728;border:1px solid rgba(200,155,60,.20);border-radius:20px 20px 0 0;
+  transform:translateY(112%);transition:transform .26s cubic-bezier(.2,.85,.2,1);
+  max-height:84vh;display:flex;flex-direction:column;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(0,0,0,.9);
+}
+.sheet.on{transform:translateY(0)}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);margin:8px auto 2px;flex:0 0 auto}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:6px 16px 8px;flex:0 0 auto}
+.sheet-head h3{margin:0;flex:1;font-size:14.5px;font-weight:800}
+.sheet-close{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#b8c5de;border-radius:9px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.sheet-body{overflow-y:auto;padding:0 16px 8px;-webkit-overflow-scrolling:touch}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.pick{
+  display:flex;align-items:center;gap:7px;text-align:left;padding:9px 10px;border-radius:11px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line);color:#e3ebfb;font:inherit;cursor:pointer;
+}
+.pick .pick-n{flex:1;font-size:12.5px;font-weight:750;letter-spacing:-.02em}
+.pick .pick-t{font-size:9.5px;color:#7f8dab;display:block;font-weight:600;margin-top:1px}
+.pick .pick-c{font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:#a9b6d4}
+.pick.c1 .pick-c{color:#c6cedb}.pick.c2 .pick-c{color:#b9f3cd}.pick.c3 .pick-c{color:#b6e6ff}
+.pick.c4 .pick-c{color:#ddc4ff}.pick.c5 .pick-c{color:#ffe6a8}
+.starrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+.starrow button{
+  font:inherit;font-size:15px;font-weight:850;padding:12px 0;border-radius:12px;cursor:pointer;
+  background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.32);color:#ffe6a8;
+}
+.starrow button.on{background:linear-gradient(160deg,#f2cf7d,#c89b3c);color:#1a1204;border-color:transparent}
+.sheet-unit-head{display:flex;align-items:center;gap:9px;margin:4px 0 8px}
+.sheet-unit-head .nm{font-size:17px;font-weight:850}
+.sheet-unit-head .cost{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:#b8c5de}
+.savelist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.saveitem{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px}
+.saveitem .sn{flex:1;font-size:12.5px;font-weight:750}
+.saveitem .sd{font-size:10px;color:#7d8cab;display:block;font-weight:600;margin-top:1px}
+.mini{font:inherit;font-size:11px;font-weight:800;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#cfdaf2;cursor:pointer}
+.mini.gold{background:rgba(200,155,60,.18);border-color:rgba(240,201,106,.45);color:#f9e7b4}
+.mini.del{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#ffb4b4}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(20,28,46,.98);border:1px solid rgba(240,201,106,.4);color:#f7ecd0;
+  font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:12px;z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:86vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="logo">♟️</div>
+    <div style="flex:1;min-width:0">
+      <h1>롤토체스 올인원</h1>
+      <p>시즌 19 · <span class="pt">패치 19.1c</span> · 2026.12.12</p>
+    </div>
+    <div class="hdr-badge" id="hdrBadge">S+ 1 · S 4</div>
+  </header>
+
+  <main>
+    <!-- ===== 티어표 ===== -->
+    <section id="view-tier" class="view on">
+      <div class="sec-h"><h2>🏆 메타 티어표</h2><span id="tierSum"></span></div>
+      <input id="compQ" class="inp" placeholder="조합 · 챔피언 검색 (예: 진, 재즈)" autocomplete="off" autocapitalize="off"/>
+      <div class="flabel">티어</div>
+      <div class="chips" id="tierChips"></div>
+      <div class="flabel">운영 방식</div>
+      <div class="chips cy" id="styleChips"></div>
+      <div id="compList" style="margin-top:12px"></div>
+      <p class="note">19.1c · 플래티넘+ 랭크 게임 집계 기준입니다. 집계 사이트마다 평균 등수가 ±0.2 정도 다를 수 있고, 상단 조합의 순서는 표본에 따라 조금씩 바뀝니다.</p>
+    </section>
+
+    <!-- ===== 아이템 ===== -->
+    <section id="view-item" class="view">
+      <div class="sec-h"><h2>⚔️ 아이템 조합</h2><span>재료 2개를 탭하세요</span></div>
+      <div class="cmp-grid" id="compGrid"></div>
+      <div id="recipeOut"></div>
+
+      <div class="sec-h"><h2>완성 아이템 36</h2><span>탭하면 조합법</span></div>
+      <input id="itemQ" class="inp" placeholder="아이템 검색 (예: 대검, 총검)" autocomplete="off" autocapitalize="off"/>
+      <div class="chips cy" id="itemCats" style="margin-top:9px"></div>
+      <div class="ilist" id="itemList"></div>
+    </section>
+
+    <!-- ===== 덱 빌더 ===== -->
+    <section id="view-deck" class="view">
+      <div class="sec-h"><h2>🧩 덱 빌더</h2><span id="deckCount">0 / 10 유닛</span></div>
+      <div class="syn" id="synBar"></div>
+      <div class="board" id="board"></div>
+      <div class="board-legend"><span>▲ 전열 (1~2행)</span><span>후열 (3~4행) ▼</span></div>
+      <div class="deck-meta" id="deckMeta"></div>
+      <div class="deck-actions">
+        <button class="btn gold" data-act="save">💾 덱 저장</button>
+        <button class="btn ghost" data-act="openload">📂 불러오기</button>
+        <button class="btn ghost" data-act="copy">📋 텍스트 복사</button>
+        <button class="btn ghost" data-act="reset">↺ 초기화</button>
+      </div>
+      <p class="note">빈 칸을 탭하면 챔피언을 고를 수 있고, 배치된 유닛을 탭하면 성급 변경·제거를 할 수 있어요. 티어표의 <b>덱 빌더로 불러오기</b>를 누르면 메타 조합이 그대로 채워집니다.</p>
+    </section>
+
+    <!-- ===== 가이드 ===== -->
+    <section id="view-guide" class="view">
+      <div class="sec-h"><h2>📘 가이드</h2><span>19.1c</span></div>
+
+      <div class="card gcard">
+        <h3><span class="ico">🎲</span> 레벨별 상점 확률</h3>
+        <p>한 칸이 해당 코스트로 나올 확률입니다. 리롤은 2골드에 5칸을 새로 뽑습니다.</p>
+        <div id="odds"></div>
+        <p style="font-size:11px;color:#7d8cab">챔피언 풀: 1코 30장 · 2코 25장 · 3코 18장 · 4코 10장 · 5코 9장 (8명이 공유).</p>
+      </div>
+
+      <div class="card gcard">
+        <h3><span class="ico">⏱️</span> 리롤 덱 vs 패스트 8</h3>
+        <div class="timing">
+          <div class="t"><b>1코 리롤 · 5레벨</b><span>1코 45%. 잭스·케넨·말자하 같은 1코 3성을 노립니다.</span></div>
+          <div class="t"><b>2코 리롤 · 6레벨</b><span>2코 40%. 드레이븐·나르·아무무 3성 타이밍.</span></div>
+          <div class="t"><b>3코 리롤 · 7레벨</b><span>3코 43%. 일라오이·스미치·카서스가 핵심인 덱.</span></div>
+          <div class="t"><b>패스트 8 · 4-2</b><span>50골드로 8레벨 롤다운. 4코 30%로 진·아리·징크스.</span></div>
+        </div>
+        <p>패스트 9는 5-1에 9레벨(5코 15%)을 찍고 종반 보드를 완성하는 노선입니다. 체력이 40 아래로 떨어지면 8레벨에서 멈추고 4코 2성으로 마무리하는 편이 안전합니다.</p>
+      </div>
+
+      <div class="card gcard">
+        <h3><span class="ico">🧾</span> 19.1c 패치 핵심</h3>
+        <div id="patchList"></div>
+        <p style="font-size:11px;color:#7d8cab;margin-top:9px">2026년 12월 8일 적용. 시즌 19 첫 본격 밸런스 조정입니다.</p>
+      </div>
+
+      <div class="card gcard">
+        <h3><span class="ico">📊</span> 통계 읽는 법</h3>
+        <p><b>평균 등수</b>는 4.5가 기준선입니다. 4.2 아래면 꾸준히 상위권, 4.5 위면 하위권으로 흘러가는 덱입니다.</p>
+        <p><b>순방률(Top 4)</b>은 안정성입니다. 55%를 넘으면 두 판에 한 번은 4등 안에 든다는 뜻이라 랭크 상승에 유리합니다.</p>
+        <p><b>1등률(승률)</b>이 높고 순방률이 낮은 덱은 상위권을 노리는 덱, 둘 다 높은 덱은 억지로 몰리지 않아도 되는 덱입니다. 픽률이 높은 덱은 상점·경쟁에서 밀리기 쉬우니 2~3순위 후보를 함께 외워 두세요.</p>
+      </div>
+
+      <p class="note">이 앱은 라이엇 게임즈의 공식 서비스가 아닌 개인용 요약 도구입니다. 패치가 바뀌면 수치가 달라질 수 있습니다.</p>
+    </section>
+  </main>
+</div>
+
+<nav class="tabbar">
+  <button data-act="tab" data-v="tier" class="on"><span class="ico">🏆</span>티어표</button>
+  <button data-act="tab" data-v="item"><span class="ico">⚔️</span>아이템</button>
+  <button data-act="tab" data-v="deck"><span class="ico">🧩</span>덱 빌더</button>
+  <button data-act="tab" data-v="guide"><span class="ico">📘</span>가이드</button>
+</nav>
+
+<div class="sheet-backdrop" id="backdrop" data-act="close"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-grip"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle"></h3>
+    <button class="sheet-close" data-act="close">닫기</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   1. DATA
+   ========================================================= */
+
+var COMPONENTS = [
+  {id:"bf",   n:"B.F. 대검",       s:"대검",   st:"공격력 +10%",      c:"#e0533d"},
+  {id:"bow",  n:"곡궁",            s:"곡궁",   st:"공격 속도 +10%",   c:"#4ade80"},
+  {id:"rod",  n:"쓸데없이 큰 지팡이", s:"지팡이", st:"주문력 +10",       c:"#a78bfa"},
+  {id:"tear", n:"여신의 눈물",      s:"눈물",   st:"마나 +15",         c:"#38bdf8"},
+  {id:"vest", n:"쇠사슬 조끼",      s:"조끼",   st:"방어력 +20",       c:"#f59e0b"},
+  {id:"cloak",n:"음전자 망토",      s:"망토",   st:"마법 저항력 +20",  c:"#22d3ee"},
+  {id:"belt", n:"거인의 허리띠",    s:"허리띠", st:"체력 +150",        c:"#fb7185"},
+  {id:"glove",n:"연습용 장갑",      s:"장갑",   st:"치명타 확률 +20%", c:"#e5e7eb"}
+];
+var CMP_BY_ID = {};
+COMPONENTS.forEach(function(c){ CMP_BY_ID[c.id] = c; });
+
+/* 36 completed items — Set 19 recipes, 8 components */
+var ITEMS = [
+  {n:"죽음의 검", a:["bf","bf"], cat:"공격", st:"공격력 +55%",
+   ef:"공격력만 크게 올려주는 순수 화력 아이템. AD 캐리의 첫 코어로 가장 무난합니다.",
+   rec:["진","징크스","애쉬"]},
+  {n:"거인 학살자", a:["bf","bow"], cat:"공격", st:"공격력 +15%, 주문력 +15, 공격 속도 +15%",
+   ef:"탱커를 상대로 피해 증폭 15%를 얻습니다.",
+   rec:["카이사","케일","미스 포츈"]},
+  {n:"마법공학 총검", a:["bf","rod"], cat:"공격", st:"공격력 +20%, 주문력 +20, 모든 피해 흡혈 +15%",
+   ef:"입힌 피해의 20%만큼 체력이 가장 낮은 아군을 회복시킵니다.",
+   rec:["블라디미르","아리"]},
+  {n:"쇼진의 창", a:["bf","tear"], cat:"유틸", st:"공격력 +15%, 주문력 +15",
+   ef:"기본 공격 시 마나를 5 추가로 얻습니다. 스킬이 주력인 캐리에 좋습니다.",
+   rec:["드레이븐","진","아리"]},
+  {n:"밤의 끝자락", a:["bf","vest"], cat:"방어", st:"공격력 +10%, 주문력 +10, 공격 속도 +15%, 방어력 +20",
+   ef:"체력이 60%가 되면 잠시 대상으로 지정되지 않고, 해로운 효과를 지우며 잃은 체력의 20%를 회복합니다.",
+   rec:["비에고","케인"]},
+  {n:"피바라기", a:["bf","cloak"], cat:"공격", st:"공격력 +15%, 주문력 +15, 마법 저항력 +20, 모든 피해 흡혈 +20%",
+   ef:"전투당 한 번, 체력 40%에서 최대 체력 25%의 보호막을 최대 5초간 얻습니다.",
+   rec:["잭스","비에고","케일"]},
+  {n:"스테락의 도전", a:["bf","belt"], cat:"방어", st:"공격력 +45%, 체력 +300",
+   ef:"체력이 60%가 되면 최대 체력 40%의 보호막을 얻습니다. 보호막은 4초에 걸쳐 사라집니다.",
+   rec:["잭스","내셔 남작","케인"]},
+  {n:"무한의 대검", a:["bf","glove"], cat:"공격", st:"공격력 +35%, 치명타 확률 +35%",
+   ef:"정밀을 얻어 스킬에도 치명타가 적용됩니다.",
+   rec:["진","징크스","카이사"]},
+  {n:"붉은 덩굴정령", a:["bow","bow"], cat:"공격", st:"공격 속도 +45%",
+   ef:"기본 공격과 스킬이 5초간 불태우기 1%와 상처 33%를 적용합니다.",
+   rec:["애쉬","징크스"]},
+  {n:"구인수의 격노검", a:["bow","rod"], cat:"공격", st:"주문력 +10, 공격 속도 +10%",
+   ef:"매초 공격 속도를 7% 얻습니다(중첩). 오래 싸우는 캐리에게 좋습니다.",
+   rec:["케일","애쉬","징크스"]},
+  {n:"공허의 지팡이", a:["bow","tear"], cat:"주문력", st:"주문력 +35, 공격 속도 +15%",
+   ef:"피해를 입히면 5초간 대상의 마법 저항력을 30% 파쇄합니다.",
+   rec:["코부코","럭스","말자하"]},
+  {n:"거인의 결의", a:["bow","vest"], cat:"공격", st:"공격 속도 +10%, 방어력 +20",
+   ef:"공격하거나 피해를 받으면 공격력·주문력이 2% 오릅니다(최대 25중첩). 최대 중첩 시 피해 증폭 10%와 군중제어 면역.",
+   rec:["잭스","비에고","케인"]},
+  {n:"크라켄의 분노", a:["bow","cloak"], cat:"공격", st:"공격력 +10%, 공격 속도 +10%, 마법 저항력 +20",
+   ef:"기본 공격마다 공격력 3.5%를 얻고(최대 15중첩), 15회 공격 후 공격 속도 15%를 얻습니다.",
+   rec:["애쉬","미스 포츈"]},
+  {n:"내셔의 이빨", a:["bow","belt"], cat:"주문력", st:"주문력 +15, 공격 속도 +10%, 체력 +150, 치명타 확률 +20%",
+   ef:"기본 공격 시 마나 2, 치명타 적중 시 4를 추가로 얻습니다.",
+   rec:["신드라","직스"]},
+  {n:"최후의 속삭임", a:["bow","glove"], cat:"공격", st:"공격력 +15%, 공격 속도 +20%, 치명타 확률 +20%",
+   ef:"기본 공격과 스킬로 피해를 입히면 3초간 대상에게 방어력 30% 파열을 적용합니다.",
+   rec:["진","징크스","케일"]},
+  {n:"라바돈의 죽음모자", a:["rod","rod"], cat:"주문력", st:"주문력 +55",
+   ef:"주문력만 올려주는 순수 화력 아이템. AP 캐리의 첫 코어입니다.",
+   rec:["아리","직스","말자하"]},
+  {n:"대천사의 지팡이", a:["rod","tear"], cat:"주문력", st:"주문력 +30",
+   ef:"전투 중 5초마다 주문력이 20%씩 증가합니다.",
+   rec:["아리","말자하","코부코"]},
+  {n:"크라운가드", a:["rod","vest"], cat:"방어", st:"주문력 +20, 방어력 +20, 체력 +100",
+   ef:"전투 시작 8초간 최대 체력 25%의 보호막을 얻고, 보호막이 사라지면 주문력 25%를 얻습니다.",
+   rec:["블라디미르","알룬"]},
+  {n:"이온 충격기", a:["rod","cloak"], cat:"주문력", st:"주문력 +15, 마법 저항력 +35, 체력 +250",
+   ef:"2칸 내 적에게 파쇄 30%를 적용합니다. 해당 적은 스킬 사용 시 쓴 마나의 150%를 마법 피해로 받습니다.",
+   rec:["아리","럭스"]},
+  {n:"모렐로노미콘", a:["rod","belt"], cat:"주문력", st:"주문력 +20, 체력 +150",
+   ef:"피해를 입히면 10초간 불태우기 1%와 상처 33%를 적용합니다.",
+   rec:["코부코","미스 포츈","직스"]},
+  {n:"보석 건틀릿", a:["rod","glove"], cat:"주문력", st:"주문력 +35, 치명타 확률 +35%",
+   ef:"정밀을 얻어 스킬에도 치명타가 적용됩니다.",
+   rec:["직스","아리","알룬"]},
+  {n:"푸른 파수꾼", a:["tear","tear"], cat:"유틸", st:"공격력 +15%, 주문력 +15",
+   ef:"모든 요소로부터 얻는 공격력·주문력이 10% 늘어납니다. 마나를 빨리 채우는 캐리에 어울립니다.",
+   rec:["아리","직스"]},
+  {n:"수호자의 맹세", a:["tear","vest"], cat:"방어", st:"방어력 +25, 마법 저항력 +25",
+   ef:"전투 시작 시 마나 20을 얻고, 체력이 40%가 되면 마나 15와 최대 체력 20%의 보호막을 얻습니다.",
+   rec:["브라움","레오나","타릭"]},
+  {n:"적응형 투구", a:["tear","cloak"], cat:"방어", st:"마법 저항력 +20",
+   ef:"모든 요소로부터 얻는 마나가 15% 늘고, 역할군에 따라 탱커·전사는 방어력·마법 저항력 30, 그 외는 공격력·주문력 10%를 얻습니다.",
+   rec:["쓰레쉬","크산테","자크"]},
+  {n:"정령의 형상", a:["tear","belt"], cat:"방어", st:"체력 +300",
+   ef:"매초 잃은 체력의 2%만큼 회복합니다.",
+   rec:["타릭","자크","아무무"]},
+  {n:"정의의 손길", a:["tear","glove"], cat:"공격", st:"치명타 확률 +20%",
+   ef:"공격력·주문력 15%와 모든 피해 흡혈 12%를 얻습니다. 체력이 50%를 넘으면 공격력·주문력이, 아래면 흡혈이 두 배가 됩니다.",
+   rec:["케인","요네","미스 포츈"]},
+  {n:"덤불 조끼", a:["vest","vest"], cat:"방어", st:"방어력 +50",
+   ef:"최대 체력 6%를 얻고, 기본 공격으로 받는 피해가 5% 줄며, 피격 시 인접한 적에게 100의 마법 피해를 줍니다.",
+   rec:["레오나","크산테"]},
+  {n:"가고일 돌갑옷", a:["vest","cloak"], cat:"방어", st:"방어력 +25, 마법 저항력 +25, 체력 +100",
+   ef:"적의 공격 대상이 되면 방어력과 마법 저항력이 10씩 증가합니다(중첩).",
+   rec:["타릭","자크","브라움"]},
+  {n:"태양불꽃 망토", a:["vest","belt"], cat:"방어", st:"방어력 +20, 체력 +150",
+   ef:"최대 체력 8%를 얻고, 2초마다 2칸 내 적 하나에게 10초간 불태우기 1%와 상처 33%를 적용합니다.",
+   rec:["아무무","렐","자크"]},
+  {n:"굳건한 심장", a:["vest","glove"], cat:"방어", st:"방어력 +20, 체력 +250, 치명타 확률 +20%",
+   ef:"내구력 5%를 얻고, 체력이 50% 이상일 때는 대신 내구력 15%를 얻습니다.",
+   rec:["잭스","내셔 남작"]},
+  {n:"용의 발톱", a:["cloak","cloak"], cat:"방어", st:"마법 저항력 +60",
+   ef:"최대 체력 6%를 얻고, 2초마다 최대 체력의 2.5%를 회복합니다.",
+   rec:["자크","브라움","타릭"]},
+  {n:"저녁갑주", a:["cloak","belt"], cat:"방어", st:"마법 저항력 +20, 체력 +250",
+   ef:"2칸 내 적에게 방어력 30% 파열을 적용하고, 전투 시작 후 15초간 방어력·마법 저항력 15를 얻습니다.",
+   rec:["쓰레쉬","타릭"]},
+  {n:"수은", a:["cloak","glove"], cat:"유틸", st:"공격 속도 +15%, 마법 저항력 +20, 치명타 확률 +20%",
+   ef:"전투 시작 18초간 군중제어 효과에 면역이고, 매초 공격 속도를 3% 얻습니다(중첩).",
+   rec:["케일","애쉬","징크스"]},
+  {n:"워모그의 갑옷", a:["belt","belt"], cat:"방어", st:"체력 +500",
+   ef:"최대 체력 18%를 추가로 얻습니다.",
+   rec:["내셔 남작","자크","타릭"]},
+  {n:"타격대의 철퇴", a:["belt","glove"], cat:"공격", st:"공격 속도 +10%, 체력 +150, 치명타 확률 +20%",
+   ef:"치명타 적중 시 5초간 피해 증폭 5%를 얻습니다(최대 4중첩).",
+   rec:["징크스","미스 포츈"]},
+  {n:"도적의 장갑", a:["glove","glove"], cat:"유틸", st:"체력 +150, 치명타 확률 +20%",
+   ef:"매 라운드 무작위 아이템 2개를 장착합니다(슬롯 3칸 사용).",
+   rec:["유미","멜"]}
+];
+
+function pairKey(a,b){ return [a,b].sort().join("+"); }
+var ITEM_BY_PAIR = {};
+ITEMS.forEach(function(it){ ITEM_BY_PAIR[pairKey(it.a[0], it.a[1])] = it; });
+
+/* ---------- traits ---------- */
+var TRAITS = {
+  "일류 비트": {tiers:[2,4,6], color:"#ff7ac6"},
+  "재주꾼":   {tiers:[2,3,4], color:"#c084fc"},
+  "재즈":     {tiers:[2,4,6], color:"#f59e0b"},
+  "안무가":   {tiers:[2,3,4], color:"#f472b6"},
+  "경호대":   {tiers:[2,4,6], color:"#38bdf8"},
+  "펜타킬":   {tiers:[2,4,6], color:"#ef4444"},
+  "전쟁기계": {tiers:[2,4,6], color:"#94a3b8"},
+  "하이퍼팝": {tiers:[2,4,6], color:"#22d3ee"},
+  "학살자":   {tiers:[2,4,6,8], color:"#dc2626"},
+  "신동":     {tiers:[2,3,4,5], color:"#a3e635"},
+  "전사":     {tiers:[2,4,6], color:"#fb923c"},
+  "수호자":   {tiers:[2,4,6], color:"#60a5fa"},
+  "저격수":   {tiers:[2,4,6], color:"#facc15"},
+  "주문술사": {tiers:[2,4,6], color:"#818cf8"}
+};
+
+/* ---------- champion roster (Set 19 주요 챔피언 54) ---------- */
+var CHAMPS = [
+  {n:"올라프", c:1, t:["일류 비트","펜타킬"], r:"front"},
+  {n:"잭스", c:1, t:["경호대","전사"], r:"front"},
+  {n:"브라이어", c:1, t:["학살자","전사"], r:"front"},
+  {n:"애니", c:1, t:["재즈","주문술사"], r:"back"},
+  {n:"케넨", c:1, t:["경호대","주문술사"], r:"front"},
+  {n:"말자하", c:1, t:["신동","주문술사"], r:"back"},
+  {n:"티모", c:1, t:["하이퍼팝","저격수"], r:"back"},
+  {n:"릴리아", c:1, t:["경호대","주문술사"], r:"back"},
+  {n:"야스오", c:1, t:["학살자","전사"], r:"front"},
+  {n:"드레이븐", c:2, t:["재주꾼","저격수"], r:"back"},
+  {n:"루시안", c:2, t:["재즈","저격수"], r:"back"},
+  {n:"나르", c:2, t:["펜타킬","전사"], r:"front"},
+  {n:"세라핀", c:2, t:["경호대","주문술사"], r:"back"},
+  {n:"아무무", c:2, t:["학살자","수호자"], r:"front"},
+  {n:"코부코", c:2, t:["하이퍼팝","주문술사"], r:"back"},
+  {n:"카밀", c:2, t:["학살자","전사"], r:"front"},
+  {n:"룰루", c:2, t:["하이퍼팝","주문술사"], r:"back"},
+  {n:"쓰레쉬", c:2, t:["경호대","수호자"], r:"front"},
+  {n:"유미", c:2, t:["재주꾼","주문술사"], r:"back"},
+  {n:"일라오이", c:3, t:["일류 비트","수호자"], r:"front"},
+  {n:"스웨인", c:3, t:["일류 비트","주문술사"], r:"front"},
+  {n:"트위스티드 페이트", c:3, t:["재주꾼","주문술사"], r:"back", s:"트페"},
+  {n:"스미치", c:3, t:["재즈","수호자"], r:"front"},
+  {n:"레오나", c:3, t:["경호대","수호자"], r:"front"},
+  {n:"바이", c:3, t:["경호대","전쟁기계"], r:"front"},
+  {n:"카서스", c:3, t:["펜타킬","주문술사"], r:"back"},
+  {n:"요릭", c:3, t:["펜타킬","전쟁기계"], r:"front"},
+  {n:"신드라", c:3, t:["전쟁기계","주문술사"], r:"back"},
+  {n:"렐", c:3, t:["하이퍼팝","수호자"], r:"front"},
+  {n:"자크", c:3, t:["전쟁기계","수호자"], r:"front"},
+  {n:"나서스", c:3, t:["신동","수호자"], r:"front"},
+  {n:"카이사", c:4, t:["일류 비트","저격수"], r:"back"},
+  {n:"브라움", c:4, t:["일류 비트","수호자"], r:"front"},
+  {n:"진", c:4, t:["재즈","저격수"], r:"back"},
+  {n:"블라디미르", c:4, t:["재즈","주문술사"], r:"front"},
+  {n:"아리", c:4, t:["안무가","주문술사"], r:"back"},
+  {n:"라칸", c:4, t:["안무가","수호자"], r:"front"},
+  {n:"요네", c:4, t:["안무가","학살자"], r:"front"},
+  {n:"비에고", c:4, t:["펜타킬","학살자"], r:"front"},
+  {n:"애쉬", c:4, t:["전쟁기계","저격수"], r:"back"},
+  {n:"징크스", c:4, t:["재즈","저격수"], r:"back"},
+  {n:"케인", c:4, t:["학살자","전사"], r:"front"},
+  {n:"가렌", c:4, t:["학살자","안무가"], r:"front"},
+  {n:"크산테", c:4, t:["경호대","수호자"], r:"front"},
+  {n:"알룬", c:5, t:["안무가","신동"], r:"back"},
+  {n:"케일", c:5, t:["펜타킬","저격수"], r:"back"},
+  {n:"미스 포츈", c:5, t:["재즈","저격수"], r:"back", s:"미포"},
+  {n:"에코", c:5, t:["신동","재주꾼"], r:"back"},
+  {n:"럭스", c:5, t:["신동","주문술사"], r:"back"},
+  {n:"내셔 남작", c:5, t:["신동","전사"], r:"front", s:"내셔"},
+  {n:"갈리오", c:5, t:["재즈","수호자"], r:"front"},
+  {n:"직스", c:5, t:["하이퍼팝","주문술사"], r:"back"},
+  {n:"멜", c:5, t:["하이퍼팝","재주꾼"], r:"back"},
+  {n:"타릭", c:5, t:["전쟁기계","수호자"], r:"front"}
+];
+var CH_BY_NAME = {};
+CHAMPS.forEach(function(c){ CH_BY_NAME[c.n] = c; });
+
+/* ---------- meta comps ---------- */
+var COMPS = [
+  {
+    id:"c1", tier:"S+", n:"재주꾼 일류 비트 드레이븐 & 카이사",
+    style:"슬로우롤", filter:"리롤", avg:"4.01", t4:"58.2",
+    champs:["드레이븐","카이사","브라움","일라오이","스웨인","올라프","유미","트위스티드 페이트"],
+    carries:[
+      {c:"카이사", items:["무한의 대검","거인 학살자","최후의 속삭임"]},
+      {c:"드레이븐", items:["쇼진의 창","크라켄의 분노","최후의 속삭임"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨에서 이자 리롤 · 4-1 7레벨 · 4-5 8레벨",
+    pos:"카이사와 드레이븐은 후열 양 끝, 브라움·일라오이·스웨인은 전열 중앙에 세웁니다. 유미는 카이사 바로 뒤에 붙여 보호와 버프를 함께 받게 하세요."
+  },
+  {
+    id:"c2", tier:"S", n:"클래식 재즈 진 & 블라디미르",
+    style:"패스트8", filter:"패스트8", avg:"4.04", t4:"57.9",
+    champs:["진","블라디미르","나서스","갈리오","루시안","크산테","쓰레쉬","스미치"],
+    carries:[
+      {c:"진", items:["무한의 대검","최후의 속삭임","거인 학살자"]},
+      {c:"블라디미르", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"]}
+    ],
+    lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 50골드 롤다운 · 5-1 9레벨",
+    pos:"진은 후열 구석, 쓰레쉬는 진 바로 앞에 둡니다. 블라디미르는 전열 2선에서 흡혈로 버티고, 스미치는 광역 화상으로 진의 마무리를 돕습니다."
+  },
+  {
+    id:"c3", tier:"S", n:"안무가 아리 & 알룬",
+    style:"표준", filter:"표준", avg:"4.12", t4:"58.0",
+    champs:["아리","알룬","라칸","가렌","레오나","말자하","요네"],
+    carries:[
+      {c:"아리", items:["라바돈의 죽음모자","대천사의 지팡이","푸른 파수꾼"]},
+      {c:"알룬", items:["보석 건틀릿","공허의 지팡이","모렐로노미콘"]}
+    ],
+    lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨 · 4-5 8레벨 · 5-1 9레벨",
+    pos:"아리와 알룬은 후열에 대각선으로 나눠 배치해 광역 스킬을 피합니다. 가렌·라칸·레오나를 전열 두 줄로 세워 아리에게 붙는 적을 끊으세요."
+  },
+  {
+    id:"c4", tier:"S", n:"경호대 잭스 리롤",
+    style:"슬로우롤", filter:"리롤", avg:"4.20", t4:"54.5",
+    champs:["잭스","세라핀","케넨","릴리아","나서스","크산테","레오나","바이"],
+    carries:[
+      {c:"잭스", items:["거인의 결의","스테락의 도전","피바라기"]},
+      {c:"세라핀", items:["라바돈의 죽음모자","보석 건틀릿","대천사의 지팡이"]}
+    ],
+    lv:"1-4 4레벨 · 2-7 5레벨에서 잭스 3성 · 3-2 6레벨에서 세라핀·케넨 3성",
+    pos:"잭스는 전열 중앙, 세라핀은 잭스 바로 뒤에 둡니다. 경호대 유닛을 전열에 몰아 적의 첫 스킬을 나눠 받게 하는 게 핵심입니다."
+  },
+  {
+    id:"c5", tier:"S", n:"펜타킬 락 케일",
+    style:"패스트8", filter:"패스트8", avg:"4.21", t4:"56.4",
+    champs:["케일","올라프","나르","카서스","비에고","스웨인","요릭"],
+    carries:[
+      {c:"케일", items:["구인수의 격노검","최후의 속삭임","죽음의 검"]}
+    ],
+    lv:"3-2 6레벨 · 4-2 8레벨 · 4-5 케일 확보 후 9레벨",
+    pos:"케일은 후열 코너에 단독 배치하고, 올라프·나르·비에고를 전열에 세웁니다. 요릭은 케일 옆에서 소환물로 벽을 만들어 원거리 딜링을 지켜 줍니다."
+  },
+  {
+    id:"c6", tier:"A", n:"전쟁기계 애쉬 리롤",
+    style:"슬로우롤", filter:"리롤", avg:"4.19", t4:"57.8",
+    champs:["애쉬","타릭","자크","요릭","바이","직스","신드라"],
+    carries:[
+      {c:"애쉬", items:["구인수의 격노검","최후의 속삭임","죽음의 검"]}
+    ],
+    lv:"3-2 6레벨 · 4-1 7레벨에서 애쉬 2성 · 5-1 8레벨",
+    pos:"애쉬는 후열 코너, 직스와 신드라는 반대편에 둡니다. 타릭·자크·요릭을 전열에 세워 애쉬로 향하는 진입로를 막으세요."
+  },
+  {
+    id:"c7", tier:"A", n:"재즈 징크스",
+    style:"패스트8", filter:"패스트8", avg:"4.19", t4:"56.6",
+    champs:["징크스","루시안","애니","브라움","스미치","미스 포츈"],
+    carries:[
+      {c:"징크스", items:["무한의 대검","최후의 속삭임","거인 학살자"]},
+      {c:"미스 포츈", items:["라바돈의 죽음모자","보석 건틀릿","공허의 지팡이"]}
+    ],
+    lv:"4-2 8레벨 50골드 · 5-1 9레벨",
+    pos:"징크스는 후열 구석, 애니와 미스 포츈은 반대편에 배치합니다. 브라움·스미치를 전열에 보내 징크스에게 오는 돌진을 먼저 끊으세요."
+  },
+  {
+    id:"c8", tier:"A", n:"하이퍼팝 직스 & 코부코",
+    style:"하이퍼롤", filter:"리롤", avg:"4.30", t4:"53.0",
+    champs:["직스","코부코","티모","룰루","렐","멜"],
+    carries:[
+      {c:"직스", items:["라바돈의 죽음모자","보석 건틀릿","푸른 파수꾼"]},
+      {c:"코부코", items:["대천사의 지팡이","공허의 지팡이","모렐로노미콘"]}
+    ],
+    lv:"3-2 6레벨 · 4-1 7레벨 올인 리롤",
+    pos:"직스와 코부코는 후열 대각선으로 분리합니다. 렐은 전열 중앙, 티모는 직스 반대편에 두어 광역 스킬 피해를 나눠 받게 하세요."
+  },
+  {
+    id:"c9", tier:"A", n:"학살자 비에고 리롤",
+    style:"슬로우롤", filter:"리롤", avg:"4.30", t4:"54.0",
+    champs:["비에고","아무무","브라이어","야스오","가렌","요네","케인","카밀"],
+    carries:[
+      {c:"비에고", items:["무한의 대검","스테락의 도전","피바라기"]},
+      {c:"케인", items:["정의의 손길","거인의 결의","피바라기"]}
+    ],
+    lv:"3-2 6레벨 · 4-1 7레벨에서 비에고 2성 · 5-1 8레벨",
+    pos:"학살자는 전열에 몰아넣는 덱입니다. 비에고·아무무·야스오를 앞줄에 세우고, 케인은 상대 후열로 돌진하도록 측면에 배치하세요."
+  },
+  {
+    id:"c10", tier:"A", n:"신동 말자하 내셔 남작",
+    style:"슬로우롤", filter:"리롤", avg:"4.35", t4:"52.4",
+    champs:["말자하","내셔 남작","에코","알룬","럭스","아무무","브라움"],
+    carries:[
+      {c:"말자하", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"]},
+      {c:"내셔 남작", items:["거인의 결의","스테락의 도전","워모그의 갑옷"]}
+    ],
+    lv:"3-5 7레벨 · 4-2 8레벨 · 5-1 9레벨",
+    pos:"내셔 남작은 전열 중앙, 말자하는 후열 코너에 둡니다. 신동은 5단계까지 채워야 힘이 나오니 5신동을 먼저 맞추고 남는 자리에 탱커를 넣으세요."
+  }
+];
+
+/* ---------- odds & patch ---------- */
+var ODDS = [
+  {lv:3,  v:[75,25,0,0,0]},
+  {lv:4,  v:[55,30,15,0,0]},
+  {lv:5,  v:[45,33,20,2,0]},
+  {lv:6,  v:[30,40,25,5,0]},
+  {lv:7,  v:[16,30,43,10,1]},
+  {lv:8,  v:[15,20,32,30,3]},
+  {lv:9,  v:[10,17,25,33,15]},
+  {lv:10, v:[5,10,20,40,25]}
+];
+
+var PATCH = [
+  {d:"up", t:"펜타킬 특성 상향 — 공격력·주문력 15/30/35% → 15/35/40%. 케일 펜타킬 덱이 직접 수혜입니다."},
+  {d:"up", t:"Ionic Spark 5단계 공격력·주문력 22% → 25%. 징크스·애니 계열 보드가 조금 더 강해집니다."},
+  {d:"up", t:"일라오이(명성 185→175), 카이사(스킬 피해 약 6%), 요네, 그웬, 모데카이저, 아칼리(TD), 아펠리오스, 오공 상향."},
+  {d:"down", t:"베인 내구력 50% → 40%. 전쟁기계 베인·락 베인 계열이 함께 약해집니다."},
+  {d:"down", t:"스미치 광역 피해 29% 감소. 스미치를 쓰던 클래식 진·재즈 징크스 보드의 화력이 줄었습니다."},
+  {d:"down", t:"일류 비트 4단계 강화 보너스 65% → 50%, K/DA 3단계 마나 감소 10% → 8%."},
+  {d:"mid", t:"증강: Lifeguard on Duty 초당 공격력 12% → 9% 하향, Heartsteel Prismatic Tour는 달성 조건 완화."}
+];
+
+/* =========================================================
+   2. STATE + HELPERS
+   ========================================================= */
+var state = {
+  tab:"tier",
+  tier:"전체", style:"전체", q:"",
+  itemComp:[], itemCat:"전체", itemQ:"",
+  board:new Array(28).fill(null),
+  pickCell:-1, pickQ:"", pickCost:"전체",
+  resetArmed:false
+};
+
+var $  = function(s, el){ return (el || document).querySelector(s); };
+var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+var esc = function(s){
+  return String(s).replace(/[&<>"']/g, function(m){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m];
+  });
+};
+var toastTimer = null;
+function toast(msg){
+  var el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 1900);
+}
+function chHTML(name, extra){
+  var c = CH_BY_NAME[name];
+  if(!c) return "";
+  return '<span class="ch c' + c.c + '">' + esc(name) + (extra || "") + "</span>";
+}
+
+/* storage */
+function readLS(key, fallback){
+  try{
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function writeLS(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+}
+
+/* =========================================================
+   3. TABS
+   ========================================================= */
+function setTab(t){
+  state.tab = t;
+  $$(".view").forEach(function(v){ v.classList.remove("on"); });
+  var view = $("#view-" + t);
+  if(view) view.classList.add("on");
+  $$(".tabbar button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-v") === t);
+  });
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   4. TIER LIST
+   ========================================================= */
+function renderTierChips(){
+  var tiers = ["전체","S+","S","A","B"];
+  $("#tierChips").innerHTML = tiers.map(function(t){
+    return '<button class="chip' + (state.tier === t ? " on" : "") + '" data-act="tierF" data-v="' + t + '">' + t + "</button>";
+  }).join("");
+  var styles = ["전체","리롤","패스트8","표준"];
+  $("#styleChips").innerHTML = styles.map(function(t){
+    return '<button class="chip' + (state.style === t ? " on" : "") + '" data-act="styleF" data-v="' + t + '">' + t + "</button>";
+  }).join("");
+}
+
+function tierClass(t){
+  if(t === "S+") return "t-Sp";
+  if(t === "S")  return "t-S";
+  if(t === "A")  return "t-A";
+  return "t-B";
+}
+
+function traitChipsOf(names){
+  var counts = {};
+  names.forEach(function(n){
+    var c = CH_BY_NAME[n];
+    if(!c) return;
+    c.t.forEach(function(t){ counts[t] = (counts[t] || 0) + 1; });
+  });
+  var keys = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; });
+  return keys.map(function(t){
+    var tier = TRAITS[t] ? TRAITS[t].tiers : [2];
+    var active = counts[t] >= tier[0];
+    var color = TRAITS[t] ? TRAITS[t].color : "#fff";
+    var style = active ? ' style="background:' + color + ';border-color:' + color + '"' : "";
+    return '<span class="tr' + (active ? " on" : "") + '"' + style + ">" + esc(t) + " " + counts[t] + "</span>";
+  }).join("");
+}
+
+function compDetailHTML(c){
+  var carries = c.carries.map(function(x){
+    return '<div class="carryline"><span class="who">' + esc(x.c) + "</span>" +
+      x.items.map(function(i){ return '<span class="itm">' + esc(i) + "</span>"; }).join("") + "</div>";
+  }).join("");
+  return '' +
+    '<div class="krow"><div class="k">핵심 캐리</div><div class="v">' +
+      c.carries.map(function(x){ return esc(x.c); }).join(" · ") + "</div></div>" +
+    '<div class="krow"><div class="k">3신기</div><div class="v">' + carries + "</div></div>" +
+    '<div class="krow"><div class="k">레벨링</div><div class="v">' + esc(c.lv) + "</div></div>" +
+    '<div class="krow"><div class="k">배치 팁</div><div class="v">' + esc(c.pos) + "</div></div>" +
+    '<div class="krow"><div class="k">특성</div><div class="v"><div class="traitline">' + traitChipsOf(c.champs) + "</div></div></div>" +
+    '<button class="btn cy" style="margin-top:4px" data-act="loadcomp" data-v="' + c.id + '">🧩 덱 빌더로 불러오기</button>';
+}
+
+function renderComps(){
+  var q = state.q.trim().toLowerCase();
+  var list = COMPS.filter(function(c){
+    if(state.tier !== "전체" && c.tier !== state.tier) return false;
+    if(state.style !== "전체" && c.filter !== state.style) return false;
+    if(q){
+      var hay = [c.n, c.style, c.champs.join(" "), c.carries.map(function(x){ return x.c; }).join(" ")].join(" ").toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+
+  var box = $("#compList");
+  if(!list.length){
+    box.innerHTML = '<div class="empty-msg">조건에 맞는 조합이 없습니다.<br/>' +
+      (state.tier === "B" ? "19.1c에서는 표본이 충분한 B티어 조합이 아직 없습니다." : "검색어나 필터를 바꿔 보세요.") + "</div>";
+    return;
+  }
+  box.innerHTML = list.map(function(c){
+    var cls = "comp" + (c.tier === "S+" ? " splus" : "");
+    return '<article class="' + cls + '" data-act="comp" data-v="' + c.id + '">' +
+      '<div class="comp-top">' +
+        '<span class="tier ' + tierClass(c.tier) + '">' + c.tier + "</span>" +
+        '<div class="comp-name">' + esc(c.n) + "</div>" +
+        '<span class="chev">▼</span>' +
+      "</div>" +
+      '<div class="stats"><span>평균 <b>' + c.avg + '</b>등</span><span>순방 <b>' + c.t4 + '%</b></span><span class="tag">' + esc(c.style) + "</span></div>" +
+      '<div class="champs">' + c.champs.map(function(n){ return chHTML(n); }).join("") + "</div>" +
+      '<div class="comp-detail" hidden>' + compDetailHTML(c) + "</div>" +
+    "</article>";
+  }).join("");
+}
+
+function renderTierSummary(){
+  var cnt = { "S+":0, "S":0, "A":0, "B":0 };
+  COMPS.forEach(function(c){ if(cnt[c.tier] !== undefined) cnt[c.tier]++; });
+  $("#tierSum").textContent = "S+ " + cnt["S+"] + " · S " + cnt["S"] + " · A " + cnt["A"];
+  $("#hdrBadge").textContent = "S+ " + cnt["S+"] + " · S " + cnt["S"];
+}
+
+function toggleComp(id, el){
+  var detail = $(".comp-detail", el);
+  if(!detail) return;
+  var open = !detail.hasAttribute("hidden");
+  if(open){
+    detail.setAttribute("hidden", "");
+    el.classList.remove("open");
+  }else{
+    detail.removeAttribute("hidden");
+    el.classList.add("open");
+  }
+}
+
+/* =========================================================
+   5. ITEMS
+   ========================================================= */
+function renderCompGrid(){
+  $("#compGrid").innerHTML = COMPONENTS.map(function(c){
+    var on = state.itemComp.indexOf(c.id) >= 0;
+    return '<button class="cmp' + (on ? " on" : "") + '" data-act="pickcomp" data-v="' + c.id + '">' +
+      '<span class="cmp-ic" style="--cc:' + c.c + '">' + esc(c.s) + "</span>" +
+      '<span class="cmp-n">' + esc(c.n) + "</span>" +
+      '<span class="cmp-s">' + esc(c.st) + "</span>" +
+    "</button>";
+  }).join("");
+  renderRecipe();
+}
+
+function renderRecipe(){
+  var out = $("#recipeOut");
+  if(state.itemComp.length < 2){
+    var picked = state.itemComp.map(function(id){ return CMP_BY_ID[id].s; }).join(" + ");
+    out.innerHTML = '<div class="recipe empty">' +
+      (state.itemComp.length === 0 ? "재료를 2개 선택하면 완성 아이템이 바로 나옵니다." : picked + " 를 골랐어요. 하나 더 선택하세요.") +
+    "</div>";
+    return;
+  }
+  var it = ITEM_BY_PAIR[pairKey(state.itemComp[0], state.itemComp[1])];
+  if(!it){ out.innerHTML = '<div class="recipe empty">조합 정보를 찾지 못했습니다.</div>'; return; }
+  var a = CMP_BY_ID[it.a[0]].n, b = CMP_BY_ID[it.a[1]].n;
+  out.innerHTML = '<div class="recipe">' +
+    '<div class="rname">' + esc(it.n) + "</div>" +
+    '<div class="rsub">' + esc(a) + " + " + esc(b) + " · " + esc(it.cat) + "</div>" +
+    '<div class="rstat">' + esc(it.st) + "</div>" +
+    '<div class="reff">' + esc(it.ef) + "</div>" +
+    '<div class="rrec">' + it.rec.map(function(n){ return chHTML(n); }).join("") + "</div>" +
+  "</div>";
+}
+
+function catClass(cat){
+  if(cat === "공격") return "k-att";
+  if(cat === "주문력") return "k-ap";
+  if(cat === "방어") return "k-def";
+  return "k-uti";
+}
+
+function renderItemCats(){
+  var cats = ["전체","공격","주문력","방어","유틸"];
+  $("#itemCats").innerHTML = cats.map(function(t){
+    return '<button class="chip' + (state.itemCat === t ? " on" : "") + '" data-act="itemcat" data-v="' + t + '">' + t + "</button>";
+  }).join("");
+}
+
+function renderItemList(){
+  var q = state.itemQ.trim().toLowerCase();
+  var list = ITEMS.filter(function(it){
+    if(state.itemCat !== "전체" && it.cat !== state.itemCat) return false;
+    if(q){
+      var comps = it.a.map(function(id){ return CMP_BY_ID[id].n + " " + CMP_BY_ID[id].s; }).join(" ");
+      var hay = (it.n + " " + comps + " " + it.cat).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var box = $("#itemList");
+  if(!list.length){ box.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">해당하는 아이템이 없습니다.</div>'; return; }
+  box.innerHTML = list.map(function(it){
+    var comps = it.a.map(function(id){ return CMP_BY_ID[id].s; }).join(" + ");
+    return '<button class="icard" data-act="item" data-v="' + esc(it.n) + '">' +
+      '<span class="ic ' + catClass(it.cat) + '">' + esc(it.cat) + "</span>" +
+      '<div class="in">' + esc(it.n) + "</div>" +
+      '<div class="ia">' + esc(comps) + " · " + esc(it.st) + "</div>" +
+    "</button>";
+  }).join("");
+}
+
+function pickComponent(id){
+  var i = state.itemComp.indexOf(id);
+  if(i >= 0){ state.itemComp.splice(i, 1); }
+  else if(state.itemComp.length >= 2){ state.itemComp = [state.itemComp[1], id]; }
+  else { state.itemComp.push(id); }
+  renderCompGrid();
+}
+
+function openItemSheet(name){
+  var it = null;
+  for(var i = 0; i < ITEMS.length; i++){ if(ITEMS[i].n === name){ it = ITEMS[i]; break; } }
+  if(!it) return;
+  var a = CMP_BY_ID[it.a[0]].n, b = CMP_BY_ID[it.a[1]].n;
+  var html = '<div class="recipe" style="margin-top:2px">' +
+      '<div class="rname">' + esc(it.n) + "</div>" +
+      '<div class="rsub">' + esc(a) + " + " + esc(b) + "</div>" +
+      '<div class="rstat">' + esc(it.st) + "</div>" +
+      '<div class="reff">' + esc(it.ef) + "</div>" +
+    "</div>" +
+    '<div class="flabel">추천 챔피언</div>' +
+    '<div class="champs">' + it.rec.map(function(n){ return chHTML(n); }).join("") + "</div>" +
+    '<div style="height:6px"></div>' +
+    '<button class="btn ghost" style="width:100%" data-act="pickpair" data-v="' + esc(it.n) + '">이 조합 계산기에 넣기</button>';
+  openSheet(it.n, html);
+}
+
+/* =========================================================
+   6. DECK BUILDER
+   ========================================================= */
+var FRONT_ORDER = [10,11,9,12,8,13,7,3,4,2,5,1,6,0];
+var BACK_ORDER  = [21,27,24,22,26,23,25,14,20,17,15,19,16,18];
+
+function boardUnits(){
+  var out = [];
+  state.board.forEach(function(cell, i){ if(cell) out.push({i:i, n:cell.n, s:cell.s}); });
+  return out;
+}
+function uniqueUnits(){
+  var seen = {}, out = [];
+  boardUnits().forEach(function(u){
+    if(!seen[u.n]){ seen[u.n] = 1; out.push(u); }
+  });
+  return out;
+}
+
+function renderBoard(){
+  var html = "";
+  for(var i = 0; i < 28; i++){
+    var cell = state.board[i];
+    var base = "cell " + (i < 14 ? "front" : "back");
+    if(cell){
+      var ch = CH_BY_NAME[cell.n];
+      var short = ch && ch.s ? ch.s : cell.n;
+      html += '<button class="' + base + ' filled c' + (ch ? ch.c : 1) + '" data-act="cell" data-v="' + i + '">' +
+        '<span class="cn">' + esc(short) + "</span>" +
+        '<span class="st">' + new Array(cell.s + 1).join("★") + "</span>" +
+      "</button>";
+    }else{
+      html += '<button class="' + base + '" data-act="cell" data-v="' + i + '"><span class="plus">+</span></button>';
+    }
+  }
+  $("#board").innerHTML = html;
+  renderSynergy();
+  renderDeckMeta();
+  persistBoard();
+}
+
+function traitCounts(){
+  var m = {};
+  uniqueUnits().forEach(function(u){
+    var ch = CH_BY_NAME[u.n];
+    if(!ch) return;
+    ch.t.forEach(function(t){ m[t] = (m[t] || 0) + 1; });
+  });
+  return m;
+}
+
+function renderSynergy(){
+  var counts = traitCounts();
+  var keys = Object.keys(counts);
+  var box = $("#synBar");
+  if(!keys.length){ box.innerHTML = '<div class="syn-empty">유닛을 배치하면 활성 특성이 여기에 표시됩니다.</div>'; return; }
+
+  var rows = keys.map(function(t){
+    var tier = TRAITS[t] ? TRAITS[t].tiers : [2];
+    var n = counts[t];
+    var lvl = 0;
+    for(var i = 0; i < tier.length; i++){ if(n >= tier[i]) lvl = i + 1; }
+    var next = tier[lvl];
+    return {t:t, n:n, lvl:lvl, next:next, color:(TRAITS[t] ? TRAITS[t].color : "#fff")};
+  });
+  rows.sort(function(a,b){
+    if((a.lvl > 0) !== (b.lvl > 0)) return a.lvl > 0 ? -1 : 1;
+    if(b.lvl !== a.lvl) return b.lvl - a.lvl;
+    return b.n - a.n;
+  });
+
+  box.innerHTML = rows.map(function(r){
+    var label = r.n + (r.next ? "/" + r.next : " MAX");
+    return '<div class="syn-chip' + (r.lvl > 0 ? " on" : "") + '" style="--tc:' + r.color + '">' +
+      '<span class="dot"></span>' + esc(r.t) +
+      '<span class="cnt">' + label + "</span>" +
+    "</div>";
+  }).join("");
+}
+
+function renderDeckMeta(){
+  var units = uniqueUnits();
+  var totalCost = 0, stars = 0;
+  units.forEach(function(u){
+    var ch = CH_BY_NAME[u.n];
+    if(ch) totalCost += ch.c;
+    if(u.s === 3) stars++;
+  });
+  $("#deckCount").textContent = units.length + " / 10 유닛";
+  $("#deckMeta").innerHTML =
+    '<div class="mstat"><b>' + units.length + "</b><span>유닛</span></div>" +
+    '<div class="mstat"><b>' + totalCost + "</b><span>총 코스트</span></div>" +
+    '<div class="mstat"><b>' + stars + "</b><span>3성</span></div>";
+}
+
+function persistBoard(){
+  writeLS("tft19.board", state.board);
+}
+
+function pickChampion(name){
+  var i = state.pickCell;
+  if(i < 0 || i > 27) return;
+  state.board[i] = {n:name, s:2};
+  renderBoard();
+  closeSheet();
+}
+
+function openPicker(i){
+  state.pickCell = i;
+  state.pickQ = "";
+  state.pickCost = "전체";
+  var existing = state.board[i];
+  var html = '<input id="chQ" class="inp" placeholder="챔피언 검색 (예: 진, 재즈)" autocomplete="off" autocapitalize="off"/>' +
+    '<div class="chips cy" id="pickCostChips" style="margin:10px 0"></div>' +
+    '<div class="pick-grid" id="pickList"></div>';
+  if(existing){ html += '<div style="height:10px"></div><button class="btn danger" style="width:100%" data-act="remove">이 칸 비우기</button>'; }
+  openSheet((i < 14 ? "전열" : "후열") + " " + (i % 7 + 1) + "번 칸 · 챔피언 선택", html);
+  renderPickCostChips();
+  renderPickList();
+  var input = $("#chQ");
+  if(input) setTimeout(function(){ input.focus(); }, 260);
+}
+
+function renderPickCostChips(){
+  var box = $("#pickCostChips");
+  if(!box) return;
+  var costs = ["전체","1","2","3","4","5"];
+  box.innerHTML = costs.map(function(c){
+    return '<button class="chip' + (state.pickCost === c ? " on" : "") + '" data-act="pickcost" data-v="' + c + '">' + (c === "전체" ? c : c + "코") + "</button>";
+  }).join("");
+}
+
+function renderPickList(){
+  var box = $("#pickList");
+  if(!box) return;
+  var q = state.pickQ.trim().toLowerCase();
+  var list = CHAMPS.filter(function(c){
+    if(state.pickCost !== "전체" && String(c.c) !== state.pickCost) return false;
+    if(q){
+      var hay = (c.n + " " + c.t.join(" ") + " " + (c.s || "")).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }).sort(function(a,b){
+    if(a.c !== b.c) return a.c - b.c;
+    return a.n.localeCompare(b.n, "ko");
+  });
+  if(!list.length){ box.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">해당하는 챔피언이 없습니다.</div>'; return; }
+  box.innerHTML = list.map(function(c){
+    return '<button class="pick c' + c.c + '" data-act="pickchamp" data-v="' + esc(c.n) + '">' +
+      '<span class="pick-n">' + esc(c.n) + '<span class="pick-t">' + esc(c.t.join(" · ")) + "</span></span>" +
+      '<span class="pick-c">' + c.c + "코</span>" +
+    "</button>";
+  }).join("");
+}
+
+function openUnitSheet(i){
+  var cell = state.board[i];
+  if(!cell) return;
+  var ch = CH_BY_NAME[cell.n];
+  state.pickCell = i;
+  var html = '<div class="sheet-unit-head"><span class="nm">' + esc(cell.n) + '</span><span class="cost">' + (ch ? ch.c + "코" : "") + "</span></div>" +
+    '<div class="champs">' + (ch ? ch.t.map(function(t){ return '<span class="tr">' + esc(t) + "</span>"; }).join("") : "") + "</div>" +
+    '<div class="flabel">성급</div>' +
+    '<div class="starrow">' +
+      [1,2,3].map(function(s){
+        return '<button class="' + (cell.s === s ? "on" : "") + '" data-act="star" data-v="' + s + '">' + s + "★</button>";
+      }).join("") +
+    "</div>" +
+    '<button class="btn danger" style="width:100%" data-act="remove">보드에서 제거</button>' +
+    '<div style="height:8px"></div>' +
+    '<button class="btn ghost" style="width:100%" data-act="swap">다른 챔피언으로 교체</button>';
+  openSheet("유닛 설정", html);
+}
+
+function loadComp(id){
+  var c = null;
+  for(var i = 0; i < COMPS.length; i++){ if(COMPS[i].id === id){ c = COMPS[i]; break; } }
+  if(!c) return;
+  state.board = new Array(28).fill(null);
+  var fronts = c.champs.filter(function(n){ return CH_BY_NAME[n] && CH_BY_NAME[n].r === "front"; });
+  var backs  = c.champs.filter(function(n){ return CH_BY_NAME[n] && CH_BY_NAME[n].r !== "front"; });
+  var fi = 0, bi = 0;
+  fronts.forEach(function(n){
+    if(fi < FRONT_ORDER.length){ state.board[FRONT_ORDER[fi]] = {n:n, s:2}; fi++; }
+  });
+  backs.forEach(function(n){
+    if(bi < BACK_ORDER.length){ state.board[BACK_ORDER[bi]] = {n:n, s:2}; bi++; }
+  });
+  renderBoard();
+  setTab("deck");
+  toast(c.n + " 조합을 불러왔어요");
+}
+
+function deckText(){
+  var units = uniqueUnits();
+  if(!units.length) return "";
+  var front = [], back = [];
+  units.forEach(function(u){
+    var ch = CH_BY_NAME[u.n];
+    var label = u.n + " " + new Array(u.s + 1).join("★");
+    if(ch && ch.r === "front") front.push(label); else back.push(label);
+  });
+  var counts = traitCounts();
+  var traits = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; })
+    .map(function(t){ return t + " " + counts[t]; }).join(", ");
+  var lines = ["[롤토체스 19.1c] 내 덱"];
+  if(front.length) lines.push("전열: " + front.join(", "));
+  if(back.length)  lines.push("후열: " + back.join(", "));
+  if(traits)       lines.push("특성: " + traits);
+  return lines.join("\n");
+}
+
+function copyDeck(){
+  var text = deckText();
+  if(!text){ toast("보드에 챔피언을 먼저 배치하세요"); return; }
+  var done = function(){ toast("덱 텍스트를 복사했어요"); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    done();
+  }catch(e){ openSheet("덱 텍스트", '<p class="note" style="margin-top:0">복사가 막혀 있어요. 아래 텍스트를 길게 눌러 복사하세요.</p><div class="card" style="white-space:pre-wrap;font-size:12.5px">' + esc(text) + "</div>"); }
+}
+
+function resetBoard(){
+  if(!boardUnits().length){ toast("이미 비어 있어요"); return; }
+  if(!state.resetArmed){
+    state.resetArmed = true;
+    toast("한 번 더 누르면 보드가 비워집니다");
+    setTimeout(function(){ state.resetArmed = false; }, 2600);
+    return;
+  }
+  state.resetArmed = false;
+  state.board = new Array(28).fill(null);
+  renderBoard();
+  toast("보드를 비웠어요");
+}
+
+/* save / load */
+function savedBuilds(){ return readLS("tft19.builds", []); }
+
+function suggestName(){
+  var counts = traitCounts();
+  var keys = Object.keys(counts).sort(function(a,b){ return counts[b] - counts[a]; });
+  var units = uniqueUnits();
+  var carry = "";
+  var best = 0;
+  units.forEach(function(u){
+    var ch = CH_BY_NAME[u.n];
+    if(ch && ch.c > best){ best = ch.c; carry = u.n; }
+  });
+  var main = keys.length ? keys[0] : "내 덱";
+  return main + " " + (carry || "커스텀");
+}
+
+function openSaveSheet(){
+  if(!uniqueUnits().length){ toast("보드에 챔피언을 먼저 배치하세요"); return; }
+  openSheet("덱 저장",
+    '<div class="flabel">덱 이름</div>' +
+    '<input id="saveName" class="inp" maxlength="24" value="' + esc(suggestName()) + '"/>' +
+    '<div style="height:12px"></div>' +
+    '<button class="btn gold" data-act="confirmsave">저장하기</button>');
+  var input = $("#saveName");
+  if(input) setTimeout(function(){ input.focus(); input.select(); }, 260);
+}
+
+function confirmSave(){
+  var input = $("#saveName");
+  var name = (input && input.value ? input.value : "").trim() || suggestName();
+  var list = savedBuilds();
+  var payload = { name:name, at:Date.now(), board:state.board };
+  var replaced = false;
+  for(var i = 0; i < list.length; i++){
+    if(list[i].name === name){ list[i] = payload; replaced = true; break; }
+  }
+  if(!replaced) list.unshift(payload);
+  writeLS("tft19.builds", list.slice(0, 30));
+  closeSheet();
+  toast(replaced ? "덱을 덮어썼어요" : "덱을 저장했어요");
+}
+
+function fmtDate(ts){
+  var d = new Date(ts);
+  var mm = d.getMonth() + 1, dd = d.getDate();
+  var hh = d.getHours(), mi = d.getMinutes();
+  return mm + "/" + dd + " " + (hh < 10 ? "0" + hh : hh) + ":" + (mi < 10 ? "0" + mi : mi);
+}
+
+function openLoadSheet(){
+  var list = savedBuilds();
+  var html;
+  if(!list.length){
+    html = '<div class="empty-msg">저장된 덱이 없습니다.<br/>덱을 만든 뒤 <b>덱 저장</b>을 눌러 보세요.</div>';
+  }else{
+    html = '<div class="savelist">' + list.map(function(b, idx){
+      var units = (b.board || []).filter(Boolean);
+      var names = units.slice(0, 4).map(function(u){ return u.n; }).join(", ");
+      if(units.length > 4) names += " 외 " + (units.length - 4);
+      return '<div class="saveitem">' +
+        '<div class="sn">' + esc(b.name) + '<span class="sd">' + fmtDate(b.at) + " · " + units.length + "유닛 · " + esc(names) + "</span></div>" +
+        '<button class="mini gold" data-act="loadbuild" data-v="' + idx + '">불러오기</button>' +
+        '<button class="mini del" data-act="delbuild" data-v="' + idx + '">삭제</button>' +
+      "</div>";
+    }).join("") + "</div>";
+  }
+  openSheet("저장한 덱", html);
+}
+
+function loadBuild(idx){
+  var list = savedBuilds();
+  var b = list[idx];
+  if(!b) return;
+  state.board = (b.board || new Array(28).fill(null)).slice(0, 28);
+  while(state.board.length < 28) state.board.push(null);
+  renderBoard();
+  closeSheet();
+  toast(b.name + " 덱을 불러왔어요");
+}
+
+function deleteBuild(idx){
+  var list = savedBuilds();
+  list.splice(idx, 1);
+  writeLS("tft19.builds", list);
+  openLoadSheet();
+  toast("덱을 삭제했어요");
+}
+
+/* =========================================================
+   7. GUIDE
+   ========================================================= */
+function renderGuide(){
+  var head = "<table class=\"odds\"><thead><tr><th>레벨</th><th>1코</th><th>2코</th><th>3코</th><th>4코</th><th>5코</th></tr></thead><tbody>";
+  var body = ODDS.map(function(row){
+    var cells = row.v.map(function(v){
+      if(!v) return '<td class="z">–</td>';
+      var alpha = Math.min(0.9, 0.06 + v / 100);
+      var color = v >= 30 ? "#1a1204" : "#dfe8f8";
+      return '<td style="background:rgba(200,155,60,' + alpha.toFixed(2) + ');color:' + color + '">' + v + "%</td>";
+    }).join("");
+    return '<tr><td>' + row.lv + "</td>" + cells + "</tr>";
+  }).join("");
+  $("#odds").innerHTML = head + body + "</tbody></table>";
+
+  var dir = { up:["▲","up"], down:["▼","down"], mid:["◆","mid"] };
+  $("#patchList").innerHTML = PATCH.map(function(p){
+    var d = dir[p.d] || dir.mid;
+    return '<div class="patchrow"><span class="pdir ' + d[1] + '">' + d[0] + "</span><span>" + esc(p.t) + "</span></div>";
+  }).join("");
+}
+
+/* =========================================================
+   8. SHEET
+   ========================================================= */
+function openSheet(title, html){
+  $("#sheetTitle").textContent = title;
+  $("#sheetBody").innerHTML = html;
+  $("#backdrop").classList.add("on");
+  $("#sheet").classList.add("on");
+  document.body.classList.add("locked");
+  $("#sheetBody").scrollTop = 0;
+}
+function closeSheet(){
+  $("#backdrop").classList.remove("on");
+  $("#sheet").classList.remove("on");
+  document.body.classList.remove("locked");
+}
+
+/* =========================================================
+   9. EVENTS
+   ========================================================= */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  var v = el.getAttribute("data-v");
+
+  switch(act){
+    case "tab":
+      setTab(v);
+      break;
+    case "close":
+      closeSheet();
+      break;
+
+    /* tier */
+    case "tierF":
+      state.tier = v;
+      renderTierChips();
+      renderComps();
+      break;
+    case "styleF":
+      state.style = v;
+      renderTierChips();
+      renderComps();
+      break;
+    case "comp":
+      toggleComp(v, el);
+      break;
+    case "loadcomp":
+      loadComp(v);
+      break;
+
+    /* items */
+    case "pickcomp":
+      pickComponent(v);
+      break;
+    case "itemcat":
+      state.itemCat = v;
+      renderItemCats();
+      renderItemList();
+      break;
+    case "item":
+      openItemSheet(v);
+      break;
+    case "pickpair":
+      openItemSheet(v);
+      break;
+
+    /* deck */
+    case "cell":
+      if(state.board[Number(v)]) openUnitSheet(Number(v));
+      else openPicker(Number(v));
+      break;
+    case "swap":
+      openPicker(state.pickCell);
+      break;
+    case "pickcost":
+      state.pickCost = v;
+      renderPickCostChips();
+      renderPickList();
+      break;
+    case "pickchamp":
+      pickChampion(v);
+      break;
+    case "star":
+      if(state.pickCell >= 0 && state.board[state.pickCell]){
+        state.board[state.pickCell].s = Number(v);
+        renderBoard();
+        openUnitSheet(state.pickCell);
+      }
+      break;
+    case "remove":
+      if(state.pickCell >= 0){
+        state.board[state.pickCell] = null;
+        renderBoard();
+        closeSheet();
+      }
+      break;
+    case "save":
+      openSaveSheet();
+      break;
+    case "confirmsave":
+      confirmSave();
+      break;
+    case "openload":
+      openLoadSheet();
+      break;
+    case "loadbuild":
+      loadBuild(Number(v));
+      break;
+    case "delbuild":
+      deleteBuild(Number(v));
+      break;
+    case "copy":
+      copyDeck();
+      break;
+    case "reset":
+      resetBoard();
+      break;
+  }
+});
+
+document.addEventListener("input", function(e){
+  var id = e.target.id;
+  if(id === "compQ"){
+    state.q = e.target.value;
+    renderComps();
+  }else if(id === "itemQ"){
+    state.itemQ = e.target.value;
+    renderItemList();
+  }else if(id === "chQ"){
+    state.pickQ = e.target.value;
+    renderPickList();
+  }
+});
+
+/* =========================================================
+   10. INIT
+   ========================================================= */
+renderTierChips();
+renderComps();
+renderTierSummary();
+renderCompGrid();
+renderItemCats();
+renderItemList();
+renderGuide();
+
+var savedBoard = readLS("tft19.board", null);
+if(savedBoard && savedBoard.length === 28){
+  state.board = savedBoard.map(function(c){
+    return (c && CH_BY_NAME[c.n]) ? {n:c.n, s:c.s || 1} : null;
+  });
+}
+renderBoard();
+})();
+</script>
+</body>
+</html>
