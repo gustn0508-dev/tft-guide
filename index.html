@@ -147,6 +147,7 @@ body.locked{overflow:hidden}
   padding:2px 7px 2px 2px;border-radius:7px;background:rgba(10,200,185,.10);
   border:1px solid rgba(10,200,185,.24);color:#8ff0e8;
 }
+.itm.sub{background:rgba(255,255,255,.035);border-style:dashed;border-color:rgba(255,255,255,.20);color:#a6b3cd}
 .itm .pic{width:17px;height:17px;border-radius:5px;border-width:1px}
 .itm .pic .ph{font-size:7.5px}
 .traitline{display:flex;flex-wrap:wrap;gap:5px}
@@ -248,6 +249,37 @@ body.locked{overflow:hidden}
 .mstat b{display:block;font-size:15px;font-weight:850;color:#f0c96a;line-height:1.2}
 .mstat span{font-size:10px;color:#7d8cab}
 .deck-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
+/* ---------- deck: core item guide ---------- */
+.itemguide{margin:0 0 9px}
+.ig-top{display:flex;align-items:center;gap:8px;margin:0 2px 7px}
+.ig-title{flex:1;font-size:11.5px;font-weight:800;color:var(--gold2);letter-spacing:-.01em;line-height:1.3}
+.ig-card{
+  display:flex;flex-direction:column;gap:6px;padding:9px 10px;margin-bottom:7px;
+  border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+}
+.ig-head{display:flex;align-items:center;gap:7px}
+.ig-head .pic{width:30px;height:30px;border-radius:8px}
+.ig-head .pic .ph{font-size:11px}
+.ig-name{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#eaf1ff}
+.ig-role{font-size:8.5px;font-weight:900;padding:1px 6px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.ig-role.carry{background:rgba(240,201,106,.18);color:#f7dfa4;border:1px solid rgba(240,201,106,.35)}
+.ig-role.tank{background:rgba(96,165,250,.16);color:#b6cfff;border:1px solid rgba(96,165,250,.35)}
+.ig-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ig-lbl{font-size:9px;font-weight:900;color:#71819f;letter-spacing:.04em;width:22px;flex:0 0 auto}
+.ig-item{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 2px;border-radius:7px;
+  font:inherit;font-size:10px;font-weight:700;cursor:pointer;
+  background:rgba(10,200,185,.10);border:1px solid rgba(10,200,185,.28);color:#8ff0e8;
+}
+.ig-item .pic{width:19px;height:19px;border-radius:5px;border-width:1px}
+.ig-item .pic .ph{font-size:8px}
+.ig-item.sub{
+  background:rgba(255,255,255,.035);border-style:dashed;
+  border-color:rgba(255,255,255,.22);color:#a9b6d4;
+}
+.ig-item:active{transform:scale(.97)}
 
 /* ---------- guide ---------- */
 .gcard{margin-bottom:10px}
@@ -392,6 +424,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
     <section id="view-deck" class="view">
       <div class="sec-h"><h2>🧩 덱 빌더</h2><span id="deckCount">0 / 10 유닛</span></div>
       <div class="syn" id="synBar"></div>
+      <div id="itemGuide"></div>
       <div class="board" id="board"></div>
       <div class="board-legend"><span>▲ 전열 (1~2행)</span><span>후열 (3~4행) ▼</span></div>
       <div class="deck-meta" id="deckMeta"></div>
@@ -711,8 +744,12 @@ var COMPS = [
     style:"슬로우롤", filter:"리롤", avg:"4.01", t4:"58.2",
     champs:["드레이븐","카이사","브라움","일라오이","스웨인","올라프","유미","트위스티드 페이트"],
     carries:[
-      {c:"카이사", items:["무한의 대검","거인 학살자","최후의 속삭임"]},
-      {c:"드레이븐", items:["쇼진의 창","크라켄의 분노","최후의 속삭임"]}
+      {c:"카이사", role:"캐리", items:["무한의 대검","거인 학살자","최후의 속삭임"],
+       subs:["죽음의 검","구인수의 격노검","크라켄의 분노"]},
+      {c:"드레이븐", role:"캐리", items:["쇼진의 창","크라켄의 분노","최후의 속삭임"],
+       subs:["무한의 대검","거인의 결의","정의의 손길"]},
+      {c:"브라움", role:"탱커", items:["가고일 돌갑옷","덤불 조끼","워모그의 갑옷"],
+       subs:["수호자의 맹세","태양불꽃 망토","용의 발톱"]}
     ],
     lv:"2-1 4레벨 · 3-2 6레벨에서 이자 리롤 · 4-1 7레벨 · 4-5 8레벨",
     pos:"카이사와 드레이븐은 후열 양 끝, 브라움·일라오이·스웨인은 전열 중앙에 세웁니다. 유미는 카이사 바로 뒤에 붙여 보호와 버프를 함께 받게 하세요."
@@ -722,8 +759,12 @@ var COMPS = [
     style:"패스트8", filter:"패스트8", avg:"4.04", t4:"57.9",
     champs:["진","블라디미르","나서스","갈리오","루시안","크산테","쓰레쉬","스미치"],
     carries:[
-      {c:"진", items:["무한의 대검","최후의 속삭임","거인 학살자"]},
-      {c:"블라디미르", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"]}
+      {c:"진", role:"캐리", items:["무한의 대검","최후의 속삭임","거인 학살자"],
+       subs:["죽음의 검","크라켄의 분노","구인수의 격노검"]},
+      {c:"블라디미르", role:"캐리", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"],
+       subs:["공허의 지팡이","크라운가드","모렐로노미콘"]},
+      {c:"크산테", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"],
+       subs:["굳건한 심장","정령의 형상","수호자의 맹세"]}
     ],
     lv:"2-1 4레벨 · 3-5 7레벨 · 4-2 8레벨 50골드 롤다운 · 5-1 9레벨",
     pos:"진은 후열 구석, 쓰레쉬는 진 바로 앞에 둡니다. 블라디미르는 전열 2선에서 흡혈로 버티고, 스미치는 광역 화상으로 진의 마무리를 돕습니다."
@@ -733,8 +774,12 @@ var COMPS = [
     style:"표준", filter:"표준", avg:"4.12", t4:"58.0",
     champs:["아리","알룬","라칸","가렌","레오나","말자하","요네"],
     carries:[
-      {c:"아리", items:["라바돈의 죽음모자","대천사의 지팡이","푸른 파수꾼"]},
-      {c:"알룬", items:["보석 건틀릿","공허의 지팡이","모렐로노미콘"]}
+      {c:"아리", role:"캐리", items:["라바돈의 죽음모자","대천사의 지팡이","푸른 파수꾼"],
+       subs:["보석 건틀릿","공허의 지팡이","모렐로노미콘"]},
+      {c:"알룬", role:"캐리", items:["보석 건틀릿","공허의 지팡이","모렐로노미콘"],
+       subs:["라바돈의 죽음모자","내셔의 이빨","이온 충격기"]},
+      {c:"레오나", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","태양불꽃 망토"],
+       subs:["워모그의 갑옷","용의 발톱","수호자의 맹세"]}
     ],
     lv:"2-1 4레벨 · 3-2 6레벨 · 4-1 7레벨 · 4-5 8레벨 · 5-1 9레벨",
     pos:"아리와 알룬은 후열에 대각선으로 나눠 배치해 광역 스킬을 피합니다. 가렌·라칸·레오나를 전열 두 줄로 세워 아리에게 붙는 적을 끊으세요."
@@ -744,8 +789,12 @@ var COMPS = [
     style:"슬로우롤", filter:"리롤", avg:"4.20", t4:"54.5",
     champs:["잭스","세라핀","케넨","릴리아","나서스","크산테","레오나","바이"],
     carries:[
-      {c:"잭스", items:["거인의 결의","스테락의 도전","피바라기"]},
-      {c:"세라핀", items:["라바돈의 죽음모자","보석 건틀릿","대천사의 지팡이"]}
+      {c:"잭스", role:"캐리", items:["거인의 결의","스테락의 도전","피바라기"],
+       subs:["정의의 손길","굳건한 심장","무한의 대검"]},
+      {c:"세라핀", role:"캐리", items:["라바돈의 죽음모자","보석 건틀릿","대천사의 지팡이"],
+       subs:["푸른 파수꾼","공허의 지팡이","이온 충격기"]},
+      {c:"크산테", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"],
+       subs:["굳건한 심장","정령의 형상","수호자의 맹세"]}
     ],
     lv:"1-4 4레벨 · 2-7 5레벨에서 잭스 3성 · 3-2 6레벨에서 세라핀·케넨 3성",
     pos:"잭스는 전열 중앙, 세라핀은 잭스 바로 뒤에 둡니다. 경호대 유닛을 전열에 몰아 적의 첫 스킬을 나눠 받게 하는 게 핵심입니다."
@@ -755,7 +804,10 @@ var COMPS = [
     style:"패스트8", filter:"패스트8", avg:"4.21", t4:"56.4",
     champs:["케일","올라프","나르","카서스","비에고","스웨인","요릭"],
     carries:[
-      {c:"케일", items:["구인수의 격노검","최후의 속삭임","죽음의 검"]}
+      {c:"케일", role:"캐리", items:["구인수의 격노검","최후의 속삭임","죽음의 검"],
+       subs:["거인 학살자","무한의 대검","수은"]},
+      {c:"나르", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"],
+       subs:["태양불꽃 망토","굳건한 심장","정령의 형상"]}
     ],
     lv:"3-2 6레벨 · 4-2 8레벨 · 4-5 케일 확보 후 9레벨",
     pos:"케일은 후열 코너에 단독 배치하고, 올라프·나르·비에고를 전열에 세웁니다. 요릭은 케일 옆에서 소환물로 벽을 만들어 원거리 딜링을 지켜 줍니다."
@@ -765,7 +817,10 @@ var COMPS = [
     style:"슬로우롤", filter:"리롤", avg:"4.19", t4:"57.8",
     champs:["애쉬","타릭","자크","요릭","바이","직스","신드라"],
     carries:[
-      {c:"애쉬", items:["구인수의 격노검","최후의 속삭임","죽음의 검"]}
+      {c:"애쉬", role:"캐리", items:["구인수의 격노검","최후의 속삭임","죽음의 검"],
+       subs:["거인 학살자","크라켄의 분노","수은"]},
+      {c:"자크", role:"탱커", items:["태양불꽃 망토","가고일 돌갑옷","워모그의 갑옷"],
+       subs:["덤불 조끼","용의 발톱","정령의 형상"]}
     ],
     lv:"3-2 6레벨 · 4-1 7레벨에서 애쉬 2성 · 5-1 8레벨",
     pos:"애쉬는 후열 코너, 직스와 신드라는 반대편에 둡니다. 타릭·자크·요릭을 전열에 세워 애쉬로 향하는 진입로를 막으세요."
@@ -775,8 +830,12 @@ var COMPS = [
     style:"패스트8", filter:"패스트8", avg:"4.19", t4:"56.6",
     champs:["징크스","루시안","애니","브라움","스미치","미스 포츈"],
     carries:[
-      {c:"징크스", items:["무한의 대검","최후의 속삭임","거인 학살자"]},
-      {c:"미스 포츈", items:["라바돈의 죽음모자","보석 건틀릿","공허의 지팡이"]}
+      {c:"징크스", role:"캐리", items:["무한의 대검","최후의 속삭임","거인 학살자"],
+       subs:["죽음의 검","크라켄의 분노","타격대의 철퇴"]},
+      {c:"미스 포츈", role:"캐리", items:["라바돈의 죽음모자","보석 건틀릿","공허의 지팡이"],
+       subs:["대천사의 지팡이","모렐로노미콘","푸른 파수꾼"]},
+      {c:"브라움", role:"탱커", items:["가고일 돌갑옷","덤불 조끼","워모그의 갑옷"],
+       subs:["수호자의 맹세","태양불꽃 망토","용의 발톱"]}
     ],
     lv:"4-2 8레벨 50골드 · 5-1 9레벨",
     pos:"징크스는 후열 구석, 애니와 미스 포츈은 반대편에 배치합니다. 브라움·스미치를 전열에 보내 징크스에게 오는 돌진을 먼저 끊으세요."
@@ -786,8 +845,12 @@ var COMPS = [
     style:"하이퍼롤", filter:"리롤", avg:"4.30", t4:"53.0",
     champs:["직스","코부코","티모","룰루","렐","멜"],
     carries:[
-      {c:"직스", items:["라바돈의 죽음모자","보석 건틀릿","푸른 파수꾼"]},
-      {c:"코부코", items:["대천사의 지팡이","공허의 지팡이","모렐로노미콘"]}
+      {c:"직스", role:"캐리", items:["라바돈의 죽음모자","보석 건틀릿","푸른 파수꾼"],
+       subs:["대천사의 지팡이","공허의 지팡이","모렐로노미콘"]},
+      {c:"코부코", role:"캐리", items:["대천사의 지팡이","공허의 지팡이","모렐로노미콘"],
+       subs:["라바돈의 죽음모자","내셔의 이빨","이온 충격기"]},
+      {c:"렐", role:"탱커", items:["덤불 조끼","가고일 돌갑옷","워모그의 갑옷"],
+       subs:["수호자의 맹세","태양불꽃 망토","적응형 투구"]}
     ],
     lv:"3-2 6레벨 · 4-1 7레벨 올인 리롤",
     pos:"직스와 코부코는 후열 대각선으로 분리합니다. 렐은 전열 중앙, 티모는 직스 반대편에 두어 광역 스킬 피해를 나눠 받게 하세요."
@@ -797,8 +860,12 @@ var COMPS = [
     style:"슬로우롤", filter:"리롤", avg:"4.30", t4:"54.0",
     champs:["비에고","아무무","브라이어","야스오","가렌","요네","케인","카밀"],
     carries:[
-      {c:"비에고", items:["무한의 대검","스테락의 도전","피바라기"]},
-      {c:"케인", items:["정의의 손길","거인의 결의","피바라기"]}
+      {c:"비에고", role:"캐리", items:["무한의 대검","스테락의 도전","피바라기"],
+       subs:["거인의 결의","정의의 손길","최후의 속삭임"]},
+      {c:"케인", role:"캐리", items:["정의의 손길","거인의 결의","피바라기"],
+       subs:["무한의 대검","스테락의 도전","밤의 끝자락"]},
+      {c:"아무무", role:"탱커", items:["태양불꽃 망토","덤불 조끼","가고일 돌갑옷"],
+       subs:["워모그의 갑옷","정령의 형상","용의 발톱"]}
     ],
     lv:"3-2 6레벨 · 4-1 7레벨에서 비에고 2성 · 5-1 8레벨",
     pos:"학살자는 전열에 몰아넣는 덱입니다. 비에고·아무무·야스오를 앞줄에 세우고, 케인은 상대 후열로 돌진하도록 측면에 배치하세요."
@@ -808,8 +875,12 @@ var COMPS = [
     style:"슬로우롤", filter:"리롤", avg:"4.35", t4:"52.4",
     champs:["말자하","내셔 남작","에코","알룬","럭스","아무무","브라움"],
     carries:[
-      {c:"말자하", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"]},
-      {c:"내셔 남작", items:["거인의 결의","스테락의 도전","워모그의 갑옷"]}
+      {c:"말자하", role:"캐리", items:["라바돈의 죽음모자","대천사의 지팡이","보석 건틀릿"],
+       subs:["푸른 파수꾼","공허의 지팡이","모렐로노미콘"]},
+      {c:"내셔 남작", role:"탱커", items:["거인의 결의","스테락의 도전","워모그의 갑옷"],
+       subs:["피바라기","굳건한 심장","가고일 돌갑옷"]},
+      {c:"아무무", role:"탱커", items:["태양불꽃 망토","덤불 조끼","가고일 돌갑옷"],
+       subs:["워모그의 갑옷","정령의 형상","용의 발톱"]}
     ],
     lv:"3-5 7레벨 · 4-2 8레벨 · 5-1 9레벨",
     pos:"내셔 남작은 전열 중앙, 말자하는 후열 코너에 둡니다. 신동은 5단계까지 채워야 힘이 나오니 5신동을 먼저 맞추고 남는 자리에 탱커를 넣으세요."
@@ -847,7 +918,7 @@ var state = {
   itemComp:[], itemCat:"전체", itemQ:"",
   board:new Array(28).fill(null),
   pickCell:-1, pickQ:"", pickCost:"전체",
-  resetArmed:false
+  resetArmed:false, activeComp:null, guideOpen:true
 };
 
 var $  = function(s, el){ return (el || document).querySelector(s); };
@@ -939,13 +1010,18 @@ function traitChipsOf(names){
 
 function compDetailHTML(c){
   var carries = c.carries.map(function(x){
-    return '<div class="carryline"><span class="who">' + esc(x.c) + "</span>" +
-      x.items.map(function(i){ return itmHTML(i); }).join("") + "</div>";
+    return '<div class="carryline"><span class="who">' + esc(x.c) +
+      (x.role ? '<span class="ig-role ' + (x.role === "탱커" ? "tank" : "carry") + '">' + esc(x.role) + "</span>" : "") + "</span>" +
+      x.items.map(function(i){ return itmHTML(i); }).join("") + "</div>" +
+      (x.subs && x.subs.length
+        ? '<div class="carryline"><span class="who" style="color:#7f8dab;font-weight:700">대체</span>' +
+          x.subs.map(function(i){ return '<span class="itm sub">' + itPic(i) + esc(i) + "</span>"; }).join("") + "</div>"
+        : "");
   }).join("");
   return '' +
-    '<div class="krow"><div class="k">핵심 캐리</div><div class="v">' +
+    '<div class="krow"><div class="k">핵심 유닛</div><div class="v">' +
       c.carries.map(function(x){ return esc(x.c); }).join(" · ") + "</div></div>" +
-    '<div class="krow"><div class="k">3신기</div><div class="v">' + carries + "</div></div>" +
+    '<div class="krow"><div class="k">코어 템</div><div class="v">' + carries + "</div></div>" +
     '<div class="krow"><div class="k">레벨링</div><div class="v">' + esc(c.lv) + "</div></div>" +
     '<div class="krow"><div class="k">배치 팁</div><div class="v">' + esc(c.pos) + "</div></div>" +
     '<div class="krow"><div class="k">특성</div><div class="v"><div class="traitline">' + traitChipsOf(c.champs) + "</div></div></div>" +
@@ -1128,6 +1204,67 @@ function uniqueUnits(){
   return out;
 }
 
+/* ---------- deck: core item guide ---------- */
+function compById(id){
+  for(var i = 0; i < COMPS.length; i++){ if(COMPS[i].id === id) return COMPS[i]; }
+  return null;
+}
+function detectComp(){
+  var units = uniqueUnits();
+  if(!units.length) return null;
+  var on = {};
+  units.forEach(function(u){ on[u.n] = 1; });
+  var best = null, bestScore = 0, bestHit = 0;
+  COMPS.forEach(function(c){
+    var hit = 0;
+    c.champs.forEach(function(n){ if(on[n]) hit++; });
+    var score = hit / c.champs.length;
+    if(hit >= 2 && (score > bestScore || (score === bestScore && hit > bestHit))){
+      bestScore = score; bestHit = hit; best = c;
+    }
+  });
+  return bestScore >= 0.5 ? best : null;
+}
+function guideComp(){
+  if(!uniqueUnits().length) return null;
+  if(state.activeComp){
+    var c = compById(state.activeComp);
+    if(c) return c;
+  }
+  return detectComp();
+}
+function igItemHTML(name, sub){
+  return '<button class="ig-item' + (sub ? " sub" : "") + '" data-act="item" data-v="' + esc(name) + '">' +
+    itPic(name) + esc(name) + "</button>";
+}
+function renderItemGuide(){
+  var box = $("#itemGuide");
+  if(!box) return;
+  var c = guideComp();
+  if(!c){ box.innerHTML = ""; return; }
+  var open = state.guideOpen !== false;
+  var head = '<div class="ig-top">' +
+    '<span class="ig-title">🎯 ' + esc(c.n) + " · 핵심 아이템</span>" +
+    '<button class="mini" data-act="iguide">' + (open ? "접기" : "펼치기") + "</button></div>";
+  var cards = "";
+  if(open){
+    cards = c.carries.map(function(x){
+      return '<div class="ig-card">' +
+        '<div class="ig-head">' + chPic(x.c) + '<span class="ig-name">' + esc(x.c) +
+          (x.role ? '<span class="ig-role ' + (x.role === "탱커" ? "tank" : "carry") + '">' + esc(x.role) + "</span>" : "") +
+        "</span></div>" +
+        '<div class="ig-row"><span class="ig-lbl">코어</span>' +
+          (x.items || []).map(function(n){ return igItemHTML(n, false); }).join("") + "</div>" +
+        (x.subs && x.subs.length
+          ? '<div class="ig-row"><span class="ig-lbl">대체</span>' +
+            x.subs.map(function(n){ return igItemHTML(n, true); }).join("") + "</div>"
+          : "") +
+      "</div>";
+    }).join("");
+  }
+  box.innerHTML = '<div class="itemguide">' + head + cards + "</div>";
+}
+
 function renderBoard(){
   var html = "";
   for(var i = 0; i < 28; i++){
@@ -1148,6 +1285,7 @@ function renderBoard(){
   }
   $("#board").innerHTML = html;
   renderSynergy();
+  renderItemGuide();
   renderDeckMeta();
   persistBoard();
 }
@@ -1301,6 +1439,7 @@ function loadComp(id){
   backs.forEach(function(n){
     if(bi < BACK_ORDER.length){ state.board[BACK_ORDER[bi]] = {n:n, s:2}; bi++; }
   });
+  state.activeComp = c.id;
   renderBoard();
   setTab("deck");
   toast(c.n + " 조합을 불러왔어요");
@@ -1361,6 +1500,7 @@ function resetBoard(){
   }
   state.resetArmed = false;
   state.board = new Array(28).fill(null);
+  state.activeComp = null;
   renderBoard();
   toast("보드를 비웠어요");
 }
@@ -1441,6 +1581,7 @@ function loadBuild(idx){
   if(!b) return;
   state.board = (b.board || new Array(28).fill(null)).slice(0, 28);
   while(state.board.length < 28) state.board.push(null);
+  state.activeComp = null;
   renderBoard();
   closeSheet();
   toast(b.name + " 덱을 불러왔어요");
@@ -1592,6 +1733,10 @@ document.addEventListener("click", function(e){
       break;
     case "copy":
       copyDeck();
+      break;
+    case "iguide":
+      state.guideOpen = !(state.guideOpen !== false);
+      renderItemGuide();
       break;
     case "reset":
       resetBoard();
