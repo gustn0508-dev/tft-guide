@@ -124,7 +124,13 @@ body.locked{overflow:hidden}
 .stats b{color:#e4ecff;font-weight:750}
 .tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(10,200,185,.12);color:#7fe6df;border:1px solid rgba(10,200,185,.24)}
 .champs{display:flex;flex-wrap:wrap;gap:5px}
-.ch{font-size:11.5px;font-weight:650;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#cfdaf2;white-space:nowrap}
+.ch{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;
+  padding:3px 8px 3px 3px;border-radius:8px;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);color:#cfdaf2;white-space:nowrap;
+}
+.ch .pic{width:19px;height:19px;border-radius:5px;border-width:1px}
+.ch .pic .ph{font-size:8px}
 .ch.c1{border-color:rgba(139,150,168,.42);color:#c6cedb}
 .ch.c2{border-color:rgba(74,222,128,.42);color:#b9f3cd}
 .ch.c3{border-color:rgba(56,189,248,.42);color:#b6e6ff}
@@ -136,7 +142,13 @@ body.locked{overflow:hidden}
 .krow .v{flex:1;color:#c6d2ec}
 .carryline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
 .carryline .who{font-size:11.5px;font-weight:800;color:#e9f0ff}
-.itm{font-size:11px;padding:2px 7px;border-radius:7px;background:rgba(10,200,185,.10);border:1px solid rgba(10,200,185,.24);color:#8ff0e8}
+.itm{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;
+  padding:2px 7px 2px 2px;border-radius:7px;background:rgba(10,200,185,.10);
+  border:1px solid rgba(10,200,185,.24);color:#8ff0e8;
+}
+.itm .pic{width:17px;height:17px;border-radius:5px;border-width:1px}
+.itm .pic .ph{font-size:7.5px}
 .traitline{display:flex;flex-wrap:wrap;gap:5px}
 .tr{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:#b7c4de}
 .tr.on{color:#0a0f1c;font-weight:900}
@@ -148,7 +160,9 @@ body.locked{overflow:hidden}
   background:rgba(255,255,255,.04);border:1px solid var(--line);color:#cfdaf2;font:inherit;cursor:pointer;
 }
 .cmp.on{border-color:rgba(240,201,106,.78);background:linear-gradient(170deg,rgba(200,155,60,.24),rgba(200,155,60,.05));box-shadow:0 0 0 1px rgba(240,201,106,.22)}
-.cmp-ic{width:33px;height:33px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#08101c;background:var(--cc)}
+.cmp-pic{width:38px;height:38px;border-radius:10px}
+.cmp-pic .ph{font-size:13px;color:#08101c}
+.cmp-pic img{border-radius:9px}
 .cmp-n{font-size:9.5px;font-weight:750;line-height:1.15;text-align:center}
 .cmp-s{font-size:8.5px;color:#8494b4;text-align:center}
 .recipe{
@@ -157,16 +171,26 @@ body.locked{overflow:hidden}
   background:linear-gradient(170deg,rgba(10,200,185,.11),rgba(10,200,185,.02));
 }
 .recipe.empty{border-style:dashed;border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.025);text-align:center;color:#7e8cab;font-size:12.5px;padding:18px 12px}
+.rhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rhead .pic{width:44px;height:44px;border-radius:12px;--ring:rgba(10,200,185,.55)}
+.rhead .pic .ph{font-size:15px}
 .rname{font-size:16px;font-weight:850;color:#8ff2ea;letter-spacing:-.02em}
-.rsub{font-size:11px;color:#7c8dab;margin:3px 0 8px}
+.rsub{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;color:#7c8dab;margin:3px 0 0}
+.rsub .pic{width:16px;height:16px;border-radius:4px;border-width:1px}
+.rsub .pic .ph{font-size:7px}
 .rstat{font-size:12px;font-weight:700;color:#e6eeff;line-height:1.5}
 .reff{font-size:12px;color:#b9c6e0;margin-top:5px;line-height:1.5}
 .rrec{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 .ilist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .icard{
-  text-align:left;padding:10px;border-radius:13px;background:linear-gradient(180deg,var(--card),var(--card2));
+  display:flex;align-items:flex-start;gap:8px;text-align:left;padding:9px;border-radius:13px;
+  background:linear-gradient(180deg,var(--card),var(--card2));
   border:1px solid var(--line);color:var(--txt);font:inherit;cursor:pointer;
 }
+.icard .pic{width:34px;height:34px;border-radius:9px;--ring:rgba(10,200,185,.35)}
+.icard .pic .ph{font-size:11px}
+.icard .ic-b{flex:1;min-width:0}
+.icard .ic-b .ia{margin-top:2px}
 .icard .in{font-size:12.5px;font-weight:750;letter-spacing:-.02em}
 .icard .ia{font-size:10.5px;color:#7f8eae;margin-top:3px;line-height:1.35}
 .icard .ic{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:5px;margin-bottom:5px}
@@ -184,10 +208,21 @@ body.locked{overflow:hidden}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:0;overflow:hidden;cursor:pointer;
 }
+.cell{position:relative}
 .cell.front{border-color:rgba(239,120,80,.18);background:rgba(239,120,80,.05)}
 .cell.back{border-color:rgba(56,189,248,.16);background:rgba(56,189,248,.045)}
 .cell .plus{font-size:15px;opacity:.5}
-.cell.filled{border-style:solid;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))}
+.cell.filled{border-style:solid;padding:0;background:#0d1524}
+.cell .ci{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell .ci-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:900;color:#55658a}
+.cell.filled .cn{
+  position:absolute;left:0;right:0;bottom:0;padding:8px 1px 2px;text-align:center;
+  background:linear-gradient(180deg,rgba(3,7,14,0),rgba(3,7,14,.9) 62%);
+}
+.cell.filled .st{
+  position:absolute;top:2px;right:2px;font-size:7px;letter-spacing:-1px;color:#ffd76a;
+  background:rgba(3,7,14,.72);border-radius:5px;padding:0 3px;line-height:1.6;
+}
 .cell.filled.c1{border-color:#8b96a8}
 .cell.filled.c2{border-color:#4ade80;box-shadow:0 0 10px -4px #4ade80}
 .cell.filled.c3{border-color:#38bdf8;box-shadow:0 0 10px -4px #38bdf8}
@@ -234,6 +269,18 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
 .pdir{flex:0 0 22px;font-weight:900;font-size:11px;padding-top:2px}
 .up{color:#4ade80}.down{color:#f87171}.mid{color:#93b4ff}
 
+/* ---------- portraits / icons ---------- */
+.pic{
+  position:relative;display:inline-grid;place-items:center;flex:0 0 auto;overflow:hidden;
+  border-radius:7px;background:#101a2c;border:1.5px solid var(--ring,#4a5876);
+  box-shadow:0 1px 3px rgba(0,0,0,.45);line-height:1;
+}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic .ph{font-size:9px;font-weight:900;color:#8fa0c0;letter-spacing:-.03em}
+.pic.c1{--ring:#8b96a8}.pic.c2{--ring:#4ade80}.pic.c3{--ring:#38bdf8}
+.pic.c4{--ring:#c084fc}.pic.c5{--ring:#fbbf24}
+.pic.i{--ring:rgba(10,200,185,.42)}
+
 /* ---------- tabbar ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:520px;margin:0 auto;
@@ -271,6 +318,8 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
   display:flex;align-items:center;gap:7px;text-align:left;padding:9px 10px;border-radius:11px;
   background:rgba(255,255,255,.045);border:1px solid var(--line);color:#e3ebfb;font:inherit;cursor:pointer;
 }
+.pick .pic{width:30px;height:30px;border-radius:8px}
+.pick .pic .ph{font-size:11px}
 .pick .pick-n{flex:1;font-size:12.5px;font-weight:750;letter-spacing:-.02em}
 .pick .pick-t{font-size:9.5px;color:#7f8dab;display:block;font-weight:600;margin-top:1px}
 .pick .pick-c{font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:#a9b6d4}
@@ -283,6 +332,8 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
 }
 .starrow button.on{background:linear-gradient(160deg,#f2cf7d,#c89b3c);color:#1a1204;border-color:transparent}
 .sheet-unit-head{display:flex;align-items:center;gap:9px;margin:4px 0 8px}
+.sheet-unit-head .pic{width:46px;height:46px;border-radius:12px}
+.sheet-unit-head .pic .ph{font-size:16px}
 .sheet-unit-head .nm{font-size:17px;font-weight:850}
 .sheet-unit-head .cost{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.07);color:#b8c5de}
 .savelist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
@@ -388,7 +439,7 @@ table.odds{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:11
         <p><b>1등률(승률)</b>이 높고 순방률이 낮은 덱은 상위권을 노리는 덱, 둘 다 높은 덱은 억지로 몰리지 않아도 되는 덱입니다. 픽률이 높은 덱은 상점·경쟁에서 밀리기 쉬우니 2~3순위 후보를 함께 외워 두세요.</p>
       </div>
 
-      <p class="note">이 앱은 라이엇 게임즈의 공식 서비스가 아닌 개인용 요약 도구입니다. 패치가 바뀌면 수치가 달라질 수 있습니다.</p>
+      <p class="note">이 앱은 라이엇 게임즈의 공식 서비스가 아닌 개인용 요약 도구입니다. 패치가 바뀌면 수치가 달라질 수 있습니다.<br/>챔피언 초상화·아이템 아이콘: Riot Games Data Dragon (TFT 세트 19 · 16.24.1).</p>
     </section>
   </main>
 </div>
@@ -626,6 +677,29 @@ var CHAMPS = [
 var CH_BY_NAME = {};
 CHAMPS.forEach(function(c){ CH_BY_NAME[c.n] = c; });
 
+/* ---------- portraits / icons (Data Dragon 16.24.1, set 19) ---------- */
+var CH_IMG = {"올라프": "champ/da_olaf19.webp","잭스": "champ/da_jax19.webp","브라이어": "champ/da_briar19.webp","애니": "champ/da_annie19.webp","케넨": "champ/da_kennen19.webp","말자하": "champ/da_malzahar19.webp","티모": "champ/da_teemo19.webp","릴리아": "champ/da_lillia19.webp","야스오": "champ/da_yasuo19.webp","드레이븐": "champ/da_draven19.webp","루시안": "champ/da_lucian19.webp","나르": "champ/da_gnar19.webp","세라핀": "champ/da_seraphine19_indie.webp","아무무": "champ/da_amumu19.webp","코부코": "champ/da_kobuko19.webp","카밀": "champ/da_camille19.webp","룰루": "champ/da_lulu19.webp","쓰레쉬": "champ/da_thresh19.webp","유미": "champ/da_yuumi19.webp","일라오이": "champ/da_illaoi19.webp","스웨인": "champ/da_swain19.webp","트위스티드 페이트": "champ/da_twistedfate19.webp","스미치": "champ/da_smeech19.webp","레오나": "champ/da_leona19.webp","바이": "champ/da_vi19.webp","카서스": "champ/da_karthus19.webp","요릭": "champ/da_yorick19.webp","신드라": "champ/da_syndra19.webp","렐": "champ/da_rell19.webp","자크": "champ/da_zac19.webp","나서스": "champ/da_nasus19.webp","카이사": "champ/da_kaisa19.webp","브라움": "champ/da_braum19.webp","진": "champ/da_jhin19.webp","블라디미르": "champ/da_vladimir19.webp","아리": "champ/da_19_ahri.webp","라칸": "champ/da_rakan19.webp","요네": "champ/da_yone19.webp","비에고": "champ/da_viego19.webp","애쉬": "champ/da_ashe19.webp","징크스": "champ/da_jinx19.webp","케인": "champ/da_kayn19.webp","가렌": "champ/da_garen19.webp","크산테": "champ/da_ksante19.webp","알룬": "champ/da_alune19.webp","케일": "champ/da_kayle19.webp","미스 포츈": "champ/da_missfortune19.webp","에코": "champ/da_ekko19.webp","럭스": "champ/da_lux19.webp","내셔 남작": "champ/da_baronnashor19.webp","갈리오": "champ/da_galio19.webp","직스": "champ/da_ziggs19.webp","멜": "champ/da_mel19.webp","타릭": "champ/da_taric19.webp"};
+var IT_IMG = {"죽음의 검": "item/da_deathblade.webp","거인 학살자": "item/da_giantslayer.webp","마법공학 총검": "item/da_hextechgunblade.webp","쇼진의 창": "item/da_spearofshojin.webp","밤의 끝자락": "item/da_edgeofnight.webp","피바라기": "item/da_bloodthirster.webp","스테락의 도전": "item/da_steraksgage.webp","무한의 대검": "item/da_infinityedge.webp","붉은 덩굴정령": "item/da_redbuff.webp","구인수의 격노검": "item/da_guinsoosrageblade.webp","공허의 지팡이": "item/da_voidstaff.webp","거인의 결의": "item/da_titansresolve.webp","크라켄의 분노": "item/da_krakensfury.webp","내셔의 이빨": "item/da_nashorstooth.webp","최후의 속삭임": "item/da_lastwhisper.webp","라바돈의 죽음모자": "item/da_rabadonsdeathcap.webp","대천사의 지팡이": "item/da_archangelsstaff.webp","크라운가드": "item/da_crownguard.webp","이온 충격기": "item/da_ionicspark.webp","모렐로노미콘": "item/da_morellonomicon.webp","보석 건틀릿": "item/da_jeweledgauntlet.webp","푸른 파수꾼": "item/da_bluebuff.webp","수호자의 맹세": "item/da_protectorsvow.webp","적응형 투구": "item/da_adaptivehelm.webp","정령의 형상": "item/da_spiritvisage.webp","정의의 손길": "item/da_handofjustice.webp","덤불 조끼": "item/da_bramblevest.webp","가고일 돌갑옷": "item/da_gargoylestoneplate.webp","태양불꽃 망토": "item/da_sunfirecape.webp","굳건한 심장": "item/da_steadfastheart.webp","용의 발톱": "item/da_dragonsclaw.webp","저녁갑주": "item/da_evenshroud.webp","수은": "item/da_quicksilver.webp","워모그의 갑옷": "item/da_warmogsarmor.webp","타격대의 철퇴": "item/da_strikersflail.webp","도적의 장갑": "item/da_thiefsgloves.webp","B.F. 대검": "item/da_component_bfsword.webp","곡궁": "item/da_component_recurvebow.webp","쓸데없이 큰 지팡이": "item/da_component_needlesslylargerod.webp","여신의 눈물": "item/da_component_tearofthegoddess.webp","쇠사슬 조끼": "item/da_component_chainvest.webp","음전자 망토": "item/da_component_negatroncloak.webp","거인의 허리띠": "item/da_component_giantsbelt.webp","연습용 장갑": "item/da_component_sparringgloves.webp"};
+
+var ASSET_BASE = "assets/";
+function picSrc(kind, name){
+  var m = kind === "champ" ? CH_IMG : IT_IMG;
+  return m[name] ? ASSET_BASE + m[name] : "";
+}
+function picHTML(kind, name, cost, cls, style){
+  var src = picSrc(kind, name);
+  var ring = kind === "champ" ? " c" + (cost || 1) : " i";
+  return '<span class="pic' + ring + (cls ? " " + cls : "") + '"' + (style ? ' style="' + style + '"' : "") + '>' +
+    '<span class="ph">' + esc(String(name).charAt(0)) + "</span>" +
+    (src ? '<img src="' + src + '" alt="' + esc(name) + '" loading="lazy" decoding="async" onerror="this.remove()"/>' : "") +
+  "</span>";
+}
+function chPic(name, cls){
+  var c = CH_BY_NAME[name];
+  return picHTML("champ", name, c ? c.c : 1, cls);
+}
+function itPic(name, cls){ return picHTML("item", name, 0, cls); }
+
 /* ---------- meta comps ---------- */
 var COMPS = [
   {
@@ -790,7 +864,10 @@ function toast(msg){
 function chHTML(name, extra){
   var c = CH_BY_NAME[name];
   if(!c) return "";
-  return '<span class="ch c' + c.c + '">' + esc(name) + (extra || "") + "</span>";
+  return '<span class="ch c' + c.c + '">' + chPic(name) + esc(name) + (extra || "") + "</span>";
+}
+function itmHTML(name){
+  return '<span class="itm">' + itPic(name) + esc(name) + "</span>";
 }
 
 /* storage */
@@ -859,7 +936,7 @@ function traitChipsOf(names){
 function compDetailHTML(c){
   var carries = c.carries.map(function(x){
     return '<div class="carryline"><span class="who">' + esc(x.c) + "</span>" +
-      x.items.map(function(i){ return '<span class="itm">' + esc(i) + "</span>"; }).join("") + "</div>";
+      x.items.map(function(i){ return itmHTML(i); }).join("") + "</div>";
   }).join("");
   return '' +
     '<div class="krow"><div class="k">핵심 캐리</div><div class="v">' +
@@ -931,7 +1008,7 @@ function renderCompGrid(){
   $("#compGrid").innerHTML = COMPONENTS.map(function(c){
     var on = state.itemComp.indexOf(c.id) >= 0;
     return '<button class="cmp' + (on ? " on" : "") + '" data-act="pickcomp" data-v="' + c.id + '">' +
-      '<span class="cmp-ic" style="--cc:' + c.c + '">' + esc(c.s) + "</span>" +
+      picHTML("item", c.n, 0, "cmp-pic", "--ring:" + c.c) +
       '<span class="cmp-n">' + esc(c.n) + "</span>" +
       '<span class="cmp-s">' + esc(c.st) + "</span>" +
     "</button>";
@@ -952,8 +1029,10 @@ function renderRecipe(){
   if(!it){ out.innerHTML = '<div class="recipe empty">조합 정보를 찾지 못했습니다.</div>'; return; }
   var a = CMP_BY_ID[it.a[0]].n, b = CMP_BY_ID[it.a[1]].n;
   out.innerHTML = '<div class="recipe">' +
-    '<div class="rname">' + esc(it.n) + "</div>" +
-    '<div class="rsub">' + esc(a) + " + " + esc(b) + " · " + esc(it.cat) + "</div>" +
+    '<div class="rhead">' + itPic(it.n) + "<div>" +
+      '<div class="rname">' + esc(it.n) + "</div>" +
+      '<div class="rsub">' + itPic(CMP_BY_ID[it.a[0]].n) + esc(a) + " + " + itPic(CMP_BY_ID[it.a[1]].n) + esc(b) + " · " + esc(it.cat) + "</div>" +
+    "</div></div>" +
     '<div class="rstat">' + esc(it.st) + "</div>" +
     '<div class="reff">' + esc(it.ef) + "</div>" +
     '<div class="rrec">' + it.rec.map(function(n){ return chHTML(n); }).join("") + "</div>" +
@@ -990,9 +1069,10 @@ function renderItemList(){
   box.innerHTML = list.map(function(it){
     var comps = it.a.map(function(id){ return CMP_BY_ID[id].s; }).join(" + ");
     return '<button class="icard" data-act="item" data-v="' + esc(it.n) + '">' +
-      '<span class="ic ' + catClass(it.cat) + '">' + esc(it.cat) + "</span>" +
+      itPic(it.n) +
+      '<div class="ic-b"><span class="ic ' + catClass(it.cat) + '">' + esc(it.cat) + "</span>" +
       '<div class="in">' + esc(it.n) + "</div>" +
-      '<div class="ia">' + esc(comps) + " · " + esc(it.st) + "</div>" +
+      '<div class="ia">' + esc(comps) + " · " + esc(it.st) + "</div></div>" +
     "</button>";
   }).join("");
 }
@@ -1011,8 +1091,10 @@ function openItemSheet(name){
   if(!it) return;
   var a = CMP_BY_ID[it.a[0]].n, b = CMP_BY_ID[it.a[1]].n;
   var html = '<div class="recipe" style="margin-top:2px">' +
-      '<div class="rname">' + esc(it.n) + "</div>" +
-      '<div class="rsub">' + esc(a) + " + " + esc(b) + "</div>" +
+      '<div class="rhead">' + itPic(it.n) + "<div>" +
+        '<div class="rname">' + esc(it.n) + "</div>" +
+        '<div class="rsub">' + itPic(CMP_BY_ID[it.a[0]].n) + esc(a) + " + " + itPic(CMP_BY_ID[it.a[1]].n) + esc(b) + "</div>" +
+      "</div></div>" +
       '<div class="rstat">' + esc(it.st) + "</div>" +
       '<div class="reff">' + esc(it.ef) + "</div>" +
     "</div>" +
@@ -1050,7 +1132,10 @@ function renderBoard(){
     if(cell){
       var ch = CH_BY_NAME[cell.n];
       var short = ch && ch.s ? ch.s : cell.n;
-      html += '<button class="' + base + ' filled c' + (ch ? ch.c : 1) + '" data-act="cell" data-v="' + i + '">' +
+      var src = picSrc("champ", cell.n);
+      html += '<button class="' + base + ' filled c' + (ch ? ch.c : 1) + '" data-act="cell" data-v="' + i + '" aria-label="' + esc(cell.n) + '">' +
+        '<span class="ci-ph">' + esc(short.charAt(0)) + "</span>" +
+        (src ? '<img class="ci" src="' + src + '" alt="' + esc(cell.n) + '" loading="lazy" decoding="async" onerror="this.remove()"/>' : "") +
         '<span class="cn">' + esc(short) + "</span>" +
         '<span class="st">' + new Array(cell.s + 1).join("★") + "</span>" +
       "</button>";
@@ -1173,6 +1258,7 @@ function renderPickList(){
   if(!list.length){ box.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">해당하는 챔피언이 없습니다.</div>'; return; }
   box.innerHTML = list.map(function(c){
     return '<button class="pick c' + c.c + '" data-act="pickchamp" data-v="' + esc(c.n) + '">' +
+      chPic(c.n) +
       '<span class="pick-n">' + esc(c.n) + '<span class="pick-t">' + esc(c.t.join(" · ")) + "</span></span>" +
       '<span class="pick-c">' + c.c + "코</span>" +
     "</button>";
@@ -1184,7 +1270,7 @@ function openUnitSheet(i){
   if(!cell) return;
   var ch = CH_BY_NAME[cell.n];
   state.pickCell = i;
-  var html = '<div class="sheet-unit-head"><span class="nm">' + esc(cell.n) + '</span><span class="cost">' + (ch ? ch.c + "코" : "") + "</span></div>" +
+  var html = '<div class="sheet-unit-head">' + chPic(cell.n) + '<span class="nm">' + esc(cell.n) + '</span><span class="cost">' + (ch ? ch.c + "코" : "") + "</span></div>" +
     '<div class="champs">' + (ch ? ch.t.map(function(t){ return '<span class="tr">' + esc(t) + "</span>"; }).join("") : "") + "</div>" +
     '<div class="flabel">성급</div>' +
     '<div class="starrow">' +
