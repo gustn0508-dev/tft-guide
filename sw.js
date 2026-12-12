@@ -4,7 +4,7 @@
    - assets/* 같은 정적 파일은 stale-while-revalidate: 캐시를 먼저 주고 뒤에서 갱신한다.
    - 그 밖의 요청(외부 도메인 등)은 브라우저에 그대로 맡긴다. */
 
-var VERSION = 'tft-guide-v1';
+var VERSION = 'tft-guide-v2';
 var CORE = [
   './',
   './index.html',
