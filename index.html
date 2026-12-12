@@ -1853,8 +1853,7 @@ function openUnitSheet(i){
 }
 
 function loadComp(id){
-  var c = null;
-  for(var i = 0; i < COMPS.length; i++){ if(COMPS[i].id === id){ c = COMPS[i]; break; } }
+  var c = compById(id);
   if(!c) return;
   state.board = new Array(28).fill(null);
   var fronts = c.champs.filter(function(n){ return CH_BY_NAME[n] && CH_BY_NAME[n].r === "front"; });
